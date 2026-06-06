@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: flashcard-pg
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: flashcard
+      POSTGRES_PASSWORD: flashcard
+      POSTGRES_DB: flashcard
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  lnbits:
+    image: lnbits/lnbits:latest
+    container_name: flashcard-lnbits
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      LNBITS_BACKEND_WALLET_CLASS: FakeWallet
+      LNBITS_ADMIN_UI: "true"
+      LNBITS_SITE_TITLE: "Flashcard LNbits"
+      LNBITS_ADMIN_KEY: "1972ada8ed1442d9bb631749185f3ff8"
+      LNBITS_DATA_FOLDER: "/data"
+    volumes:
+      - lnbitsdata:/data
+
+volumes:
+  pgdata:
+  lnbitsdata:
+

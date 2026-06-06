@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardLightning - Spend Bitcoin Anywhere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Satoshi:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <!-- AUTH SCREEN -->
+    <div id="authScreen" class="screen auth-screen">
+        <div class="auth-container">
+            <div class="auth-left">
+                <div class="auth-branding">
+                    <div class="logo-icon">⚡</div>
+                    <h1>CardLightning</h1>
+                    <p>Bitcoin payments made simple</p>
+                </div>
+                <div class="auth-stats">
+                    <div class="stat"><div class="stat-value">50K+</div><div class="stat-label">Active Users</div></div>
+                    <div class="stat"><div class="stat-value">$2.3M</div><div class="stat-label">Volume</div></div>
+                    <div class="stat"><div class="stat-value">24h</div><div class="stat-label">Settlement</div></div>
+                </div>
+                <div class="auth-gradient"></div>
+            </div>
+            <div class="auth-right">
+                <div class="auth-form-wrapper">
+                    <div class="auth-toggle">
+                        <button class="toggle-btn active" data-mode="login">Login</button>
+                        <button class="toggle-btn" data-mode="signup">Sign Up</button>
+                    </div>
+                    <form id="loginForm" class="auth-form active">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required>
+                            <button type="button" class="toggle-password" data-target="loginPassword">&#x1F441;&#xFE0F;</button>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-full">Sign In</button>
+                    </form>
+                    <form id="signupForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required>
+                            <button type="button" class="toggle-password" data-target="signupPassword">&#x1F441;&#xFE0F;</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupConfirm">Confirm Password</label>
+                            <input type="password" id="signupConfirm" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-full">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="dashboardScreen" class="screen dashboard-screen">
+        <nav class="navbar">
+            <div class="navbar-left">
+                <div class="logo">&#x26A1; CardLightning</div>
+                <div class="balance-display">
+                    <span class="balance-label">Balance</span>
+                    <span class="balance-amount">$<span id="totalBalance">0.00</span></span>
+                </div>
+            </div>
+            <div class="navbar-right">
+                <div class="navbar-divider"></div>
+                <button class="navbar-profile" id="profileBtn">
+                    <div class="avatar">JD</div>
+                    <span id="userName">User</span>
+                </button>
+                <button class="navbar-icon" id="logoutBtn" title="Logout">
+                    <span class="icon">&#x2399;</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-item active" data-section="overview">
+                        <span class="icon">&#x1F3E0;</span><span class="label">Dashboard</span>
+                    </a>
+                    <a href="#" class="sidebar-item" data-section="cards">
+                        <span class="icon">&#x1F4B3;</span><span class="label">My Card</span>
+                    </a>
+                    <a href="#" class="sidebar-item" data-section="wallet">
+                        <span class="icon">&#x1F45B;</span><span class="label">Wallet</span>
+                    </a>
+                    <a href="#" class="sidebar-item" data-section="transactions">
+                        <span class="icon">&#x1F4CA;</span><span class="label">Transactions</span>
+                    </a>
+                    <a href="#" class="sidebar-item hidden" data-section="admin-dashboard" id="adminMenuItem">
+                        <span class="icon">&#x1F6E1;&#xFE0F;</span><span class="label">Admin</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="dashboard-main">
+
+                <!-- OVERVIEW SECTION -->
+                <section id="overviewSection" class="section active">
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Spend Bitcoin<br><span class="gradient-text">Anywhere</span></h1>
+                            <p class="hero-subtitle">Your virtual card is ready. Use it for online payments everywhere.</p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary" id="createCardHero">My Card</button>
+                                <button class="btn btn-secondary" id="addFundsHero">Add Funds</button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="floating-card card-visa" style="width:100%;max-width:300px;height:180px;border-radius:16px;background:linear-gradient(135deg,#1a1f71,#2a3f9e);padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;font-family:monospace">
+                                <div style="display:flex;justify-content:space-between">
+                                    <span style="font-size:1.5rem">&#x1F4B3;</span>
+                                    <span style="font-size:0.8rem;letter-spacing:2px;opacity:0.8">VISA</span>
+                                </div>
+                                <div style="font-size:1.1rem;letter-spacing:3px;word-spacing:6px">&#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022;</div>
+                                <div style="display:flex;gap:24px;font-size:0.7rem;opacity:0.7">
+                                    <span>EXPIRES --/--</span>
+                                    <span>CVV ---</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid" id="overviewStats">
+                        <div class="stat-card">
+                            <div class="stat-icon">&#x1F4B0;</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Balance</div>
+                                <div class="stat-value">$<span class="stat-amount" id="overviewBalance">0.00</span></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">&#x1F4B3;</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Card</div>
+                                <div class="stat-value" style="font-size:1.2rem;text-transform:uppercase" id="overviewCardType">—</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">&#x1F512;</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Status</div>
+                                <div class="stat-value" style="font-size:1.2rem" id="overviewCardStatus">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transactions-section">
+                        <div class="section-header">
+                            <h2>Recent Transactions</h2>
+                            <a href="#" class="link-view-all" onclick="App.showSection('transactions');return false;">View All &rarr;</a>
+                        </div>
+                        <div class="transactions-table" id="recentTxList">
+                            <p class="text-muted" style="color:var(--text-secondary);padding:24px;text-align:center">Loading...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CARD SECTION -->
+                <section id="cardsSection" class="section">
+                    <div id="cardDashboard" class="hidden">
+                        <div class="section-header">
+                            <h2>My Card</h2>
+                            <button class="btn btn-small" id="toggleInfoBtn" onclick="App.toggleCardInfo()">Show full details</button>
+                        </div>
+
+                        <div class="card-row">
+                            <div class="physical-card" id="physicalCard">
+                                <div class="card-chip">&#x1F48E;</div>
+                                <div class="card-type" id="cardTypeLabel">VISA</div>
+                                <div class="card-number" id="cardNumberDisplay">&#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022;</div>
+                                <div class="card-details">
+                                    <div><span class="card-label">EXPIRES</span><br><span id="cardExpiry">--/--</span></div>
+                                    <div><span class="card-label">CVV</span><br><span id="cardCvv">---</span></div>
+                                </div>
+                            </div>
+                            <div class="balance-card">
+                                <div class="balance-label">Available Balance</div>
+                                <div class="balance-amount" id="balanceDisplay">$0.00</div>
+                                <div class="balance-actions">
+                                    <button class="btn btn-primary" onclick="App.showSection('wallet')">+ Top Up</button>
+                                    <button class="btn btn-secondary" id="freezeBtn" onclick="App.toggleFreeze()">&#x1F4A4; Freeze</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="cardInfo" class="card-info-grid hidden">
+                            <div><span class="label">Type</span><span id="cardInfoType"></span></div>
+                            <div><span class="label">Status</span><span id="cardInfoStatus"></span></div>
+                            <div><span class="label">Full Number</span><span id="cardInfoNumber"></span></div>
+                            <div><span class="label">CVV</span><span id="cardInfoCvv"></span></div>
+                        </div>
+                    </div>
+
+                    <div id="noCardMessage">
+                        <div class="section-header"><h2>Create Your Card</h2></div>
+                        <p class="hero-subtitle" style="margin-bottom:24px">First deposit activates your virtual card. Choose your card type below.</p>
+                        <div class="card-type-selector">
+                            <div class="card-type-option" data-type="visa" onclick="App.chooseType('visa')">
+                                <div class="card card-visa" style="cursor:pointer;height:160px">
+                                    <div class="card-background"></div>
+                                    <div class="card-content">
+                                        <div class="card-top"><div class="card-brand">Visa</div><div class="card-chip">&#x1F4B3;</div></div>
+                                        <div class="card-number-display"><span>&#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022;</span></div>
+                                        <div class="card-footer"><div class="card-holder">YOUR NAME</div><div class="card-expiry">--/--</div></div>
+                                    </div>
+                                </div>
+                                <h3>Visa Card</h3>
+                                <p>Accepted worldwide. Instant transactions.</p>
+                            </div>
+                            <div class="card-type-option" data-type="mastercard" onclick="App.chooseType('mastercard')">
+                                <div class="card card-mastercard" style="cursor:pointer;height:160px">
+                                    <div class="card-background"></div>
+                                    <div class="card-content">
+                                        <div class="card-top"><div class="card-brand">Mastercard</div><div class="card-chip">&#x1F4B3;</div></div>
+                                        <div class="card-number-display"><span>&#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022; &#x2022;&#x2022;&#x2022;&#x2022;</span></div>
+                                        <div class="card-footer"><div class="card-holder">YOUR NAME</div><div class="card-expiry">--/--</div></div>
+                                    </div>
+                                </div>
+                                <h3>Mastercard</h3>
+                                <p>Premium benefits. Enhanced security.</p>
+                            </div>
+                        </div>
+                        <p class="text-muted" style="margin-top:24px;text-align:center">Go to <strong>Wallet</strong> to make your first deposit and activate the card.</p>
+                    </div>
+                </section>
+
+                <!-- WALLET SECTION -->
+                <section id="walletSection" class="section">
+                    <div class="section-header"><h2>Lightning Wallet</h2></div>
+                    <div class="wallet-widget">
+                        <div class="wallet-balance">
+                            <span class="label">Card Balance</span>
+                            <span class="amount">$<span id="walletBalance">0.00</span></span>
+                        </div>
+                        <div class="wallet-actions">
+                            <button class="btn btn-primary" id="depositBtn">&#x2B07; Deposit</button>
+                        </div>
+                    </div>
+
+                    <div class="deposit-form">
+                        <h3>Deposit via Lightning</h3>
+                        <div class="form-group">
+                            <label for="depositAmount">Amount (USD)</label>
+                            <div class="amount-input-group">
+                                <span class="amount-currency">$</span>
+                                <input type="number" id="depositAmount" placeholder="10.00" min="1" step="0.01" value="10">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-full" id="depositGenerateBtn" onclick="App.createDepositInvoice()">Generate Invoice</button>
+
+                        <div id="depositInvoiceBlock" class="hidden" style="margin-top:20px">
+                            <hr style="border-color:var(--border);margin:16px 0">
+                            <p class="text-muted" id="depositInvoiceAmount" style="color:var(--text-secondary)"></p>
+                            <div class="qr-container"><div id="depositQrcode"></div></div>
+                            <div class="invoice-request">
+                                <code id="depositInvoiceText"></code>
+                                <button class="btn btn-small" onclick="App.copyInvoice('depositInvoiceText')">&#x1F4CB; Copy</button>
+                            </div>
+                            <p class="text-muted" id="depositInvoiceExpiry" style="color:var(--text-secondary)"></p>
+                            <button class="btn btn-primary btn-full" onclick="App.confirmDeposit()">
+                                &#x2705; I've Paid — Confirm
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TRANSACTIONS SECTION -->
+                <section id="transactionsSection" class="section">
+                    <div class="section-header"><h2>Transaction History</h2></div>
+                    <div class="card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--spacing-lg)">
+                        <div class="filters" style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+                            <select id="txTypeFilter" class="filter-select">
+                                <option value="">All Types</option>
+                                <option value="deposit">Deposits</option>
+                                <option value="commission">Commissions</option>
+                            </select>
+                            <input type="number" id="txPageInput" placeholder="Page" min="1" value="1" style="width:80px">
+                            <button class="btn btn-small" onclick="App.loadTransactions()">OK</button>
+                        </div>
+                        <div class="transactions-detailed" id="txList">
+                            <p class="text-muted" style="color:var(--text-secondary);padding:24px;text-align:center">No transactions yet.</p>
+                        </div>
+                        <div id="txPagination" class="pagination" style="margin-top:16px"></div>
+                    </div>
+                </section>
+
+                <!-- ADMIN SECTIONS -->
+                <section id="admin-dashboardSection" class="section">
+                    <div class="section-header"><h2>Admin Dashboard</h2></div>
+                    <div class="stats-grid" id="adminStats"></div>
+                    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--spacing-lg)">
+                        <h3>Recent Transactions</h3>
+                        <div class="transactions-detailed" id="adminRecentTx">
+                            <p class="text-muted" style="color:var(--text-secondary);padding:16px;text-align:center">Loading...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="admin-usersSection" class="section">
+                    <div class="section-header"><h2>Users</h2></div>
+                    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--spacing-lg)">
+                        <div class="filters" style="display:flex;gap:12px;margin-bottom:16px">
+                            <input type="text" id="adminUserSearch" placeholder="Search by name or email..." class="search-input" style="flex:1">
+                            <button class="btn btn-small" onclick="App.loadAdminUsers()">Search</button>
+                        </div>
+                        <div id="adminUserList"><p class="text-muted" style="color:var(--text-secondary)">Loading...</p></div>
+                        <div id="adminUserDetail" class="hidden" style="margin-top:16px"></div>
+                    </div>
+                </section>
+
+                <section id="admin-commissionsSection" class="section">
+                    <div class="section-header"><h2>Commissions</h2></div>
+                    <div class="stats-grid" id="adminCommissionStats"></div>
+                    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--spacing-lg)">
+                        <div class="transactions-detailed" id="adminCommissionList">
+                            <p class="text-muted" style="color:var(--text-secondary);padding:16px;text-align:center">Loading...</p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
