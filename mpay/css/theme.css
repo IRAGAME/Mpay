@@ -1,0 +1,294 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   THEME CLAIR — Surcharges pour [data-theme="light"]
+   Se charge APRÈS tous les autres CSS.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ── Landing page (style.css) ── */
+[data-theme="light"] nav.scrolled {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-color: var(--border);
+}
+[data-theme="light"] .hero-bg-grid {
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+}
+[data-theme="light"] .hero-bg-glow {
+  background: radial-gradient(ellipse at center, rgba(0,184,122,0.08) 0%, transparent 65%);
+}
+[data-theme="light"] .features-grid .feature-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+[data-theme="light"] .feature-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+[data-theme="light"] .step-number {
+  background: var(--bg-card);
+}
+[data-theme="light"] .cta-card {
+  background: linear-gradient(135deg, rgba(0,184,122,0.06) 0%, rgba(0,0,0,0) 60%);
+  border-color: rgba(0,184,122,0.2);
+}
+[data-theme="light"] .cta-card::before {
+  background: radial-gradient(ellipse, rgba(0,184,122,0.1) 0%, transparent 70%);
+}
+[data-theme="light"] .how-it-works {
+  background: linear-gradient(180deg, transparent 0%, rgba(0,184,122,0.03) 50%, transparent 100%);
+}
+
+/* ── Auth page (auth.css) ── */
+[data-theme="light"] .auth-bg-grid {
+  background-image:
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+}
+[data-theme="light"] .auth-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+}
+[data-theme="light"] .auth-card-bg {
+  background: linear-gradient(135deg, rgba(0,184,122,0.02) 0%, transparent 60%);
+}
+[data-theme="light"] .auth-main {
+  background: transparent;
+}
+[data-theme="light"] .auth-card-number {
+  color: var(--text-primary);
+}
+[data-theme="light"] .auth-input {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="light"] .auth-input:focus {
+  border-color: var(--accent);
+}
+
+/* ── Dashboard shared (dashboard.css) ── */
+[data-theme="light"] .main-header {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom-color: var(--border);
+}
+[data-theme="light"] .stat-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+[data-theme="light"] .panel {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+[data-theme="light"] .header-user {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+[data-theme="light"] .header-badge {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+[data-theme="light"] .notif-btn {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+[data-theme="light"] .header-logout-btn {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+[data-theme="light"] .header-nav .nav-item {
+  color: var(--text-muted);
+}
+[data-theme="light"] .header-nav .nav-item:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+[data-theme="light"] .header-nav .nav-item.active {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+[data-theme="light"] .txn-item {
+  border-bottom-color: var(--border);
+}
+[data-theme="light"] .quick-action {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+[data-theme="light"] .chart-panel {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+/* ── Admin (admin.css) ── */
+[data-theme="light"] .admin-table tbody tr:hover {
+  background: rgba(0,0,0,0.02);
+}
+[data-theme="light"] .admin-table tbody tr {
+  border-bottom-color: var(--border);
+}
+[data-theme="light"] .admin-table thead {
+  background: var(--bg-elevated);
+  border-bottom-color: var(--border);
+}
+[data-theme="light"] .modal-content {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.15);
+}
+[data-theme="light"] .modal-close {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+
+/* ── Virtual Card (virtual-card.css) ── */
+[data-theme="light"] .vc-panel {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+[data-theme="light"] .vc-detail-row {
+  border-bottom-color: var(--border);
+}
+[data-theme="light"] .vc-balance-card {
+  background: linear-gradient(135deg, var(--accent-dim), transparent);
+  border-color: var(--border);
+}
+[data-theme="light"] .tx-history-item {
+  border-bottom-color: var(--border);
+}
+
+/* ── Recharge (recharge.css) ── */
+[data-theme="light"] .r-panel {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+[data-theme="light"] .preset-btn {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="light"] .preset-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+[data-theme="light"] .preset-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+[data-theme="light"] .amount-input {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="light"] .amount-input:focus {
+  border-color: var(--accent);
+}
+[data-theme="light"] .sats-preview {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+[data-theme="light"] .btn-generate {
+  background: var(--accent);
+  color: #fff;
+}
+[data-theme="light"] .btn-generate:hover {
+  box-shadow: var(--shadow-glow);
+}
+[data-theme="light"] .qr-box {
+  background: #fff;
+}
+[data-theme="light"] .success-panel {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+[data-theme="light"] .invoice-summary {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+[data-theme="light"] .side-panel {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+[data-theme="light"] .activate-summary {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+
+/* ── History (history.css) ── */
+[data-theme="light"] .history-table thead {
+  background: var(--bg-elevated);
+  border-bottom-color: var(--border);
+}
+[data-theme="light"] .history-table tbody tr {
+  border-bottom-color: var(--border);
+}
+[data-theme="light"] .history-table tbody tr:hover {
+  background: rgba(0,0,0,0.02);
+}
+[data-theme="light"] .search-box input {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="light"] .search-box input:focus {
+  border-color: var(--accent);
+}
+[data-theme="light"] .filter-tabs .tab-btn {
+  color: var(--text-muted);
+}
+[data-theme="light"] .filter-tabs .tab-btn.active {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+[data-theme="light"] .export-btn {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="light"] .pagination-bar {
+  background: var(--bg-elevated);
+}
+[data-theme="light"] .page-btn {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="light"] .page-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+[data-theme="light"] .empty-state {
+  color: var(--text-muted);
+}
+[data-theme="light"] .history-table-container {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+/* ── Settings (settings.css) ── */
+[data-theme="light"] .settings-panel {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+[data-theme="light"] .settings-input {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="light"] .settings-input:focus {
+  border-color: var(--accent);
+}
+[data-theme="light"] .settings-danger {
+  border-color: rgba(248,113,113,0.3);
+}

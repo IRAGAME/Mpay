@@ -1,0 +1,452 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   1. STRUCTURE ET ALIGNEMENT (LAYOUT HORIZONTAL)
+   ────────────────────────────────────────────────────────────────────────── */
+.dashboard-main {
+  margin-left: 0 !important;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-content {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.vc-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.vc-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+}
+
+.vc-panel-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   2. SÉLECTEUR DE RÉSEAU
+   ────────────────────────────────────────────────────────────────────────── */
+.network-selector {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.network-btn {
+  flex: 1;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.network-btn:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-elevated);
+}
+
+.network-btn.active {
+  background: var(--accent-dim);
+  border-color: rgba(0, 229, 160, 0.35);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   3. DESIGN ULTRA-PREMIUM DE LA CARTE (LIGHT MODE VIBRANT)
+   ────────────────────────────────────────────────────────────────────────── */
+.vcard-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.card-glow-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+
+.card-glow-wrapper.light-theme::before {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  background: radial-gradient(circle, rgba(0, 229, 160, 0.4) 0%, transparent 70%);
+  filter: blur(30px);
+  opacity: 0.4;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card-front {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 265px;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 26px 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.15), 
+              inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.card-bg-design {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 85% 15%, rgba(0, 229, 160, 0.15) 0%, transparent 55%),
+              radial-gradient(circle at 15% 85%, rgba(96, 165, 250, 0.12) 0%, transparent 50%);
+  opacity: 1;
+}
+
+.card-bg-design::after {
+  content: '';
+  position: absolute;
+  width: 130%;
+  height: 100%;
+  top: -20%;
+  left: -10%;
+  background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.6) 50%, transparent 60%);
+  transform: rotate(-15deg);
+}
+
+/* En-tête Logos */
+.card-front-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+
+.card-mpay-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mpay-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent) 0%, #00b37e 100%);
+  color: #070b14;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 229, 160, 0.2);
+}
+
+.mpay-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+}
+.brand-logo-img {
+  width: 65px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Puce & NFC */
+.card-front-chip {
+  width: 42px;
+  height: 32px;
+  background: linear-gradient(135deg, #ffd700 0%, #cca100 100%);
+  border-radius: 6px;
+  padding: 3px;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 2px 4px rgba(15, 23, 42, 0.1);
+}
+
+.chip-inner-grid {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+}
+
+.chip-line {
+  border: 0.5px solid rgba(0, 0, 0, 0.15);
+}
+
+.nfc-icon {
+  font-size: 1.2rem;
+  color: rgba(15, 23, 42, 0.3);
+  transform: rotate(90deg);
+}
+
+.card-middle-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 5px;
+}
+
+/* Numéro et données textuelles */
+.card-front-number {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.65rem;
+  font-weight: bold;
+  letter-spacing: 3.5px;
+  color: #0f172a;
+  margin: 14px 0;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.card-front-footer {
+  display: flex;
+  gap: 24px;
+}
+
+.card-meta-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.8px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.card-meta-value {
+  font-size: 0.88rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+}
+
+.card-cvv-group {
+  margin-left: auto;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   4. ACTIONS ET CONTROLES
+   ────────────────────────────────────────────────────────────────────────── */
+.card-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.control-action-btn {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.control-action-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.control-action-btn.card-action-primary {
+  background: var(--accent-dim);
+  border-color: rgba(0, 229, 160, 0.25);
+  color: var(--accent);
+}
+
+/* Usages & Conseils */
+.vc-side-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.usable-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.usable-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.usable-item span {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: center;
+}
+
+.usable-item i {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.tips-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tips-list li {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.tips-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   5. ÉTAT DE GEL PROTECTION GIVRÉ
+   ────────────────────────────────────────────────────────────────────────── */
+.card-front.frozen::after {
+  content: '❄ CARTE BLOQUÉE';
+  position: absolute;
+  inset: 0;
+  background: rgba(241, 245, 249, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2563eb;
+  letter-spacing: 2px;
+  backdrop-filter: blur(5px);
+  z-index: 10;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   6. RESPONSIVE DESIGN
+   ────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .vc-layout { grid-template-columns: 1fr; }
+  .dash-content { padding: 16px; }
+}
+
+@media (max-width: 700px) {
+  .card-front { height: 240px; padding: 22px; }
+  .card-front-number { font-size: 1.4rem; letter-spacing: 2.5px; }
+  .network-btn { height: 48px; font-size: 0.82rem; }
+  .vc-panel { padding: 18px; }
+}
+
+@media (max-width: 600px) {
+  .card-controls-grid { grid-template-columns: 1fr; gap: 10px; }
+  .card-front { height: 230px; padding: 20px; }
+  .card-front-number { font-size: 1.3rem; letter-spacing: 2px; }
+  .usable-grid { grid-template-columns: repeat(2, 1fr); }
+  .network-btn { height: 48px; font-size: 0.8rem; }
+  .network-selector { gap: 8px; margin-bottom: 24px; }
+  .control-action-btn { height: 46px; font-size: 0.82rem; min-height: 44px; }
+  .card-glow-wrapper { max-width: 100%; }
+  .vc-side-panels { gap: 14px; }
+}
+
+@media (max-width: 480px) {
+  .vc-layout { gap: 16px; }
+  .network-selector { flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .network-btn { height: 44px; font-size: 0.82rem; width: 100%; }
+  .card-front { height: 200px; padding: 16px 18px; border-radius: 16px; }
+  .card-front-header { gap: 8px; }
+  .mpay-mark { width: 24px; height: 24px; font-size: 0.85rem; border-radius: 6px; }
+  .mpay-text { font-size: 0.95rem; }
+  .brand-logo-img { width: 55px; }
+  .card-front-chip { width: 34px; height: 26px; }
+  .nfc-icon { font-size: 1.05rem; }
+  .card-middle-row { gap: 12px; margin-top: 3px; }
+  .card-front-number { font-size: 1.1rem; letter-spacing: 1.5px; margin: 10px 0; }
+  .card-front-footer { gap: 14px; flex-wrap: nowrap; }
+  .card-meta-value { font-size: 0.78rem; }
+  .card-meta-label { font-size: 0.55rem; }
+  .card-controls-grid { gap: 8px; }
+  .control-action-btn { height: 44px; font-size: 0.78rem; gap: 6px; }
+  .vc-panel { padding: 14px; border-radius: var(--radius-lg); }
+  .usable-grid { gap: 8px; }
+  .usable-item { padding: 10px 4px; border-radius: var(--radius-md); }
+  .usable-item i { font-size: 1rem; }
+  .usable-item span { font-size: 0.65rem; }
+  .tips-list li { font-size: 0.72rem; }
+  .tips-list { gap: 8px; }
+  .card-glow-wrapper.light-theme::before { display: none; }
+}
+
+@media (max-width: 380px) {
+  .card-front { height: 175px; padding: 12px 14px; }
+  .card-front-number { font-size: 0.95rem; letter-spacing: 1px; margin: 8px 0; }
+  .mpay-mark { width: 20px; height: 20px; font-size: 0.75rem; }
+  .mpay-text { font-size: 0.82rem; }
+  .brand-logo-img { width: 45px; }
+  .card-front-chip { width: 28px; height: 20px; }
+  .nfc-icon { display: none; }
+  .card-front-footer { gap: 8px; flex-wrap: wrap; }
+  .card-cvv-group { margin-left: 0; }
+  .card-meta-value { font-size: 0.7rem; }
+  .control-action-btn { height: 40px; font-size: 0.72rem; gap: 4px; padding: 0 8px; }
+  .network-btn { height: 40px; font-size: 0.75rem; }
+  .vc-panel-title { font-size: 0.85rem; }
+}

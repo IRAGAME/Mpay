@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mpay — Historique des transactions</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/history.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="dashboard-body">
+
+  <!-- ─── TOP NAVIGATION HORIZONTALE UNIFIÉE ─── -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-container">
+      
+      <!-- À Gauche : Logo -->
+      <a href="index.html" class="logo header-logo">
+        <div class="logo-mark">M</div>
+        <span class="sidebar-logo-text">Mpay</span>
+      </a>
+
+      <!-- Au Milieu : Liens de Navigation Horizontaux -->
+      <nav class="header-nav">
+        <a href="dashboard.html" class="nav-item">
+          <i class="ti ti-layout-dashboard"></i>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="virtual-card.html" class="nav-item">
+          <i class="ti ti-credit-card"></i>
+          <span>Ma carte</span>
+        </a>
+        <a href="recharge.html" class="nav-item">
+          <i class="ti ti-bolt"></i>
+          <span>Recharger</span>
+        </a>
+        <a href="history.html" class="nav-item active">
+          <i class="ti ti-history"></i>
+          <span>Historique</span>
+        </a>
+        <a href="admin.html" class="nav-item">
+          <i class="ti ti-shield-lock"></i>
+          <span>Admin</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <i class="ti ti-settings"></i>
+          <span>Paramètres</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ti ti-help-circle"></i>
+          <span>Support</span>
+        </a>
+      </nav>
+
+      <!-- À Droite : Utilisateur & Déconnexion -->
+      <div class="header-user-block">
+          <div class="header-user" onclick="window.location.href='settings.html'" style="cursor:pointer;">
+            <div class="user-avatar">AN</div>
+            <div class="user-info">
+              <div class="user-name">Aimé N.</div>
+              <div class="user-email">aime@mpay.bi</div>
+            </div>
+          </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Bloc Principal (100% largeur) -->
+  <main class="dashboard-main">
+    
+    <!-- Sous-en-tête de la page -->
+    <div class="dash-header">
+      <div class="dash-header-left">
+        <h1 class="dash-title">Historique des transactions</h1>
+        <p class="dash-subtitle">Consultez, filtrez et exportez l'ensemble des activités de votre compte Mpay</p>
+      </div>
+      <div class="dash-header-right">
+        <button class="export-btn" id="btnExport">
+          <i class="ti ti-download"></i> Exporter en CSV
+        </button>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Changer le thème" style="width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.2s">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <button class="header-logout-btn" onclick="logout()" title="Déconnexion">
+          <i class="ti ti-logout"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenu de la page -->
+    <div class="dash-content">
+      
+      <!-- Barre d'outils (Recherche & Filtres) -->
+      <div class="history-toolbar">
+        <div class="search-box">
+          <i class="ti ti-search search-icon"></i>
+          <input type="text" id="searchTransaction" placeholder="Rechercher un marchand, un montant..." />
+        </div>
+        
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-filter="all">Tout</button>
+          <button class="tab-btn" data-filter="recharge">Recharges</button>
+        </div>
+      </div>
+
+      <!-- Conteneur de la table des transactions -->
+      <div class="history-table-container">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date & Heure</th>
+              <th>Description / Marchand</th>
+              <th>Type</th>
+              <th>Référence</th>
+              <th>Statut</th>
+              <th class="text-right">Montant</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTableBody">
+            <!-- Injecté dynamiquement par le JS -->
+          </tbody>
+        </table>
+
+        <!-- Message si aucun résultat -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <i class="ti ti-receipt-off"></i>
+          <p>Aucune transaction ne correspond à vos critères.</p>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-bar" id="paginationBar"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

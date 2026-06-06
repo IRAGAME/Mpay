@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mpay — Tableau de bord</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/virtual-card.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="dashboard-body">
+
+  <!-- ─── TOP NAVIGATION HORIZONTALE ─── -->
+<header class="main-header" id="mainHeader">
+  <div class="header-container">
+    
+    <!-- À Gauche : Logo -->
+    <a href="index.html" class="logo header-logo">
+      <div class="logo-mark">M</div>
+      <span class="header-logo-text">Mpay</span>
+    </a>
+
+    <!-- Au Milieu : Liens de Navigation -->
+    <nav class="header-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <i class="ti ti-layout-dashboard"></i>
+        <span>Tableau de bord</span>
+      </a>
+      <a href="virtual-card.html" class="nav-item">
+        <i class="ti ti-credit-card"></i>
+        <span>Ma carte</span>
+      </a>
+      <a href="recharge.html" class="nav-item">
+        <i class="ti ti-bolt"></i>
+        <span>Recharger</span>
+      </a>
+      <a href="history.html" class="nav-item">
+        <i class="ti ti-history"></i>
+        <span>Historique</span>
+      </a>
+      <a href="admin.html" class="nav-item">
+        <i class="ti ti-shield-lock"></i>
+        <span>Admin</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <i class="ti ti-settings"></i>
+        <span>Paramètres</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i class="ti ti-help-circle"></i>
+        <span>Support</span>
+      </a>
+    </nav>
+
+    <!-- À Droite : Utilisateur & Déconnexion -->
+      <div class="header-user-block">
+          <div class="header-user" onclick="window.location.href='settings.html'" style="cursor:pointer;">
+            <div class="user-avatar">AN</div>
+            <div class="user-info">
+              <div class="user-name">Aimé N.</div>
+              <div class="user-email">aime@mpay.bi</div>
+            </div>
+          </div>
+      </div>
+
+  </div>
+</header>
+
+  <!-- ─── OVERLAY ─── -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- ─── MAIN ─── -->
+  <main class="dashboard-main">
+
+    <!-- Top bar -->
+    <header class="dash-header">
+      <div class="dash-header-left">
+        <button class="menu-btn" onclick="toggleSidebar()">
+          <i class="ti ti-menu-2"></i>
+        </button>
+        <div>
+          <h1 class="dash-title">Bonjour, Aimé 👋</h1>
+          <p class="dash-subtitle">Voici un aperçu de votre compte</p>
+        </div>
+      </div>
+      <div class="dash-header-right">
+        <div class="header-badge">
+          <span class="dot" style="background:var(--accent)"></span>
+          <span id="currentTime"></span>
+        </div>
+        <button class="notif-btn">
+          <i class="ti ti-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Changer le thème" style="width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.2s">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <button class="header-logout-btn" onclick="logout()" title="Déconnexion">
+          <i class="ti ti-logout"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ─── Content ─── -->
+    <div class="dash-content">
+
+      <!-- Row 1: Stats -->
+      <div class="stats-row">
+
+        <div class="stat-card stat-main">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-green">
+              <i class="ti ti-wallet"></i>
+            </div>
+            <span class="stat-card-trend trend-up" style="display:none;">
+              <i class="ti ti-trending-up"></i>
+            </span>
+          </div>
+          <div class="stat-card-value">$248.50</div>
+          <div class="stat-card-label">Solde disponible (sats)</div>
+          <div class="stat-card-bar">
+            <div class="stat-card-fill" style="width:62%"></div>
+          </div>
+            <div class="stat-card-sub"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-gold">
+              <i class="ti ti-bolt"></i>
+            </div>
+          </div>
+          <div class="stat-card-value">12 850</div>
+          <div class="stat-card-label">Recharges</div>
+          <div class="stat-card-sub">Ce mois-ci</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-blue">
+              <i class="ti ti-shopping-cart"></i>
+            </div>
+          </div>
+          <div class="stat-card-value">7</div>
+          <div class="stat-card-label">Transactions</div>
+          <div class="stat-card-sub">Ce mois-ci</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-purple">
+              <i class="ti ti-credit-card"></i>
+            </div>
+          </div>
+          <div class="stat-card-value">Visa</div>
+          <div class="stat-card-label">Type de carte</div>
+          <div class="stat-card-sub stat-active">
+            <span class="dot" style="background:var(--accent);width:5px;height:5px;"></span>
+            Active
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Card + Quick actions -->
+      <div class="mid-row">
+
+        <!-- Virtual card -->
+        <div class="panel card-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Ma carte virtuelle</h2>
+            <a href="virtual-card.html" class="panel-link">
+              Voir les détails <i class="ti ti-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="vcard-container" style="margin:0 auto;max-width:340px;">
+            <div class="card-glow-wrapper light-theme">
+              <div class="card-front" id="cardFront">
+                <div class="card-bg-design"></div>
+
+                <div class="card-front-header">
+                  <div class="card-mpay-logo">
+                    <div class="mpay-mark">M</div>
+                    <span class="mpay-text">Mpay</span>
+                  </div>
+                  <div id="cardBrandLogo" class="brand-logo"><img src="img/visa.webp" alt="Visa" class="brand-logo-img" /></div>
+                </div>
+
+                <div class="card-middle-row">
+                  <div class="card-front-chip">
+                    <div class="chip-inner-grid">
+                      <span class="chip-line"></span>
+                      <span class="chip-line"></span>
+                      <span class="chip-line"></span>
+                      <span class="chip-line"></span>
+                    </div>
+                  </div>
+                  <div class="nfc-icon">
+                    <i class="ti ti-antenna-bars-5"></i>
+                  </div>
+                </div>
+
+                <div class="card-front-number" id="cardNumber">•••• •••• •••• ••••</div>
+
+                <div class="card-front-footer">
+                  <div class="card-holder-group">
+                    <span class="card-meta-label">Titulaire</span>
+                    <div class="card-meta-value" id="cardHolder">—</div>
+                  </div>
+                  <div class="card-expiry-group">
+                    <span class="card-meta-label">Expire fin</span>
+                    <div class="card-meta-value" id="cardExpiry">••/••</div>
+                  </div>
+                  <div class="card-cvv-group">
+                    <span class="card-meta-label">CVV</span>
+                    <div class="card-meta-value" id="cardCvv">•••</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-controls-grid" style="margin-top:16px;">
+            <a href="virtual-card.html" class="control-action-btn" style="text-decoration:none;">
+              <i class="ti ti-eye"></i> Voir les infos
+            </a>
+            <a href="virtual-card.html" class="control-action-btn" style="text-decoration:none;">
+              <i class="ti ti-copy"></i> Copier numéro
+            </a>
+            <a href="recharge.html" class="control-action-btn" style="text-decoration:none;color:var(--accent);">
+              <i class="ti ti-bolt"></i> Recharger
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick actions + recent -->
+        <div class="panel-col">
+
+          <!-- Quick actions -->
+          <div class="panel actions-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Actions rapides</h2>
+            </div>
+            <div class="quick-actions">
+              <a href="recharge.html" class="quick-action">
+                <div class="quick-action-icon icon-green">
+                  <i class="ti ti-bolt"></i>
+                </div>
+                <span>Recharger</span>
+              </a>
+              <a href="virtual-card.html" class="quick-action">
+                <div class="quick-action-icon icon-gold">
+                  <i class="ti ti-credit-card"></i>
+                </div>
+                <span>Ma carte</span>
+              </a>
+              <a href="history.html" class="quick-action">
+                <div class="quick-action-icon icon-blue">
+                  <i class="ti ti-history"></i>
+                </div>
+                <span>Historique</span>
+              </a>
+              <a href="#" class="quick-action">
+                <div class="quick-action-icon icon-purple">
+                  <i class="ti ti-share"></i>
+                </div>
+                <span>Partager</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Recent transactions -->
+          <div class="panel txn-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Dernières transactions</h2>
+              <a href="history.html" class="panel-link">
+                Tout voir <i class="ti ti-arrow-right"></i>
+              </a>
+            </div>
+            <div class="txn-list"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Row 3: Activity chart -->
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Activité du mois</h2>
+          <div class="chart-legend">
+            <span class="legend-item legend-in">
+              <span class="legend-dot"></span> Recharges
+            </span>
+            <span class="legend-item legend-out">
+              <span class="legend-dot"></span> Dépenses
+            </span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="activityChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

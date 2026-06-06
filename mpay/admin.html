@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mpay — Administration</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <script>
+    (function() {
+      if (!localStorage.getItem('token')) { window.location.href = 'auth.html'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="dashboard-body">
+
+  <header class="main-header" id="mainHeader">
+    <div class="header-container">
+      <a href="index.html" class="logo header-logo">
+        <div class="logo-mark">M</div>
+        <span class="sidebar-logo-text">Mpay</span>
+      </a>
+
+      <nav class="header-nav">
+        <a href="dashboard.html" class="nav-item">
+          <i class="ti ti-layout-dashboard"></i>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="virtual-card.html" class="nav-item">
+          <i class="ti ti-credit-card"></i>
+          <span>Ma carte</span>
+        </a>
+        <a href="recharge.html" class="nav-item">
+          <i class="ti ti-bolt"></i>
+          <span>Recharger</span>
+        </a>
+        <a href="history.html" class="nav-item">
+          <i class="ti ti-history"></i>
+          <span>Historique</span>
+        </a>
+        <a href="admin.html" class="nav-item active">
+          <i class="ti ti-shield-lock"></i>
+          <span>Admin</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <i class="ti ti-settings"></i>
+          <span>Paramètres</span>
+        </a>
+      </nav>
+
+      <div class="header-user-block">
+        <div class="header-user" onclick="window.location.href='settings.html'" style="cursor:pointer;">
+          <div class="user-avatar">AD</div>
+          <div class="user-info">
+            <div class="user-name">Admin</div>
+            <div class="user-email">admin@mpay.bi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+
+    <div class="dash-header">
+      <div class="dash-header-left">
+        <h1 class="dash-title">Administration</h1>
+        <p class="dash-subtitle">Gérez les utilisateurs et surveillez l'activité de la plateforme</p>
+      </div>
+      <div class="dash-header-right">
+        <div class="header-badge">
+          <i class="ti ti-clock"></i> <span id="currentTime">--:--</span>
+        </div>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Changer le thème" style="width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.2s">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <button class="header-logout-btn" onclick="logout()" title="Déconnexion">
+          <i class="ti ti-logout"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="dash-content">
+
+      <div class="stats-row" id="adminStats">
+        <div class="stat-card stat-main">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-green">
+              <i class="ti ti-users"></i>
+            </div>
+            <span class="stat-card-trend trend-up">
+              <i class="ti ti-trending-up"></i> Total
+            </span>
+          </div>
+          <div class="stat-card-value" id="statTotalUsers">—</div>
+          <div class="stat-card-label">Utilisateurs inscrits</div>
+          <div class="stat-card-bar">
+            <div class="stat-card-fill" style="width:100%"></div>
+          </div>
+          <div class="stat-card-sub">Espace administrateur</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-gold">
+              <i class="ti ti-credit-card"></i>
+            </div>
+          </div>
+          <div class="stat-card-value" id="statTotalCards">—</div>
+          <div class="stat-card-label">Cartes actives</div>
+          <div class="stat-card-sub">Sur l'ensemble des utilisateurs</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-blue">
+              <i class="ti ti-arrow-down-left"></i>
+            </div>
+          </div>
+          <div class="stat-card-value" id="statTotalDeposits">—</div>
+          <div class="stat-card-label">Dépôts totaux</div>
+          <div class="stat-card-sub">Toutes transactions confondues</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-purple">
+              <i class="ti ti-building-bank"></i>
+            </div>
+          </div>
+          <div class="stat-card-value" id="statTotalVolume">—</div>
+          <div class="stat-card-label">Volume total</div>
+          <div class="stat-card-sub">En satoshis</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-green">
+              <i class="ti ti-coin"></i>
+            </div>
+            <span class="stat-card-trend trend-up">
+              <i class="ti ti-trending-up"></i> Revenus
+            </span>
+          </div>
+          <div class="stat-card-value" id="statTotalRevenue">—</div>
+          <div class="stat-card-label">Commission perçue (1%)</div>
+          <div class="stat-card-bar">
+            <div class="stat-card-fill" style="width:100%"></div>
+          </div>
+          <div class="stat-card-sub" id="statCommissionCount">0 commission(s)</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-card-icon icon-gold">
+              <i class="ti ti-percentage"></i>
+            </div>
+          </div>
+          <div class="stat-card-value" id="statRevenueRate">1%</div>
+          <div class="stat-card-label">Taux de commission</div>
+          <div class="stat-card-sub">Prélevé à la création de carte</div>
+        </div>
+      </div>
+
+      <div class="mid-row">
+        <div class="panel admin-users-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <i class="ti ti-users" style="color:var(--accent)"></i>
+              Utilisateurs
+            </h2>
+            <div class="admin-search-box">
+              <i class="ti ti-search"></i>
+              <input type="text" id="userSearch" placeholder="Rechercher..." oninput="filterUsers(this.value)" />
+            </div>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table" id="usersTable">
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Email</th>
+                  <th>Carte</th>
+                  <th>Solde</th>
+                  <th>Rôle</th>
+                  <th>Inscrit le</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-table-footer">
+            <span id="usersCount">0 utilisateur(s)</span>
+          </div>
+        </div>
+
+        <div class="panel-col">
+          <div class="panel admin-tx-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <i class="ti ti-history" style="color:var(--accent)"></i>
+                Dernières transactions
+              </h2>
+            </div>
+            <div class="txn-list" id="recentTxList">
+              <div class="txn-item">
+                <div class="txn-icon"><i class="ti ti-loader-2 spin"></i></div>
+                <div class="txn-info">
+                  <div class="txn-name">Chargement...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel admin-quick-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <i class="ti ti-bolt" style="color:var(--gold)"></i>
+                Actions rapides
+              </h2>
+            </div>
+            <div class="quick-actions">
+              <a href="#" class="quick-action" onclick="location.reload()">
+                <div class="quick-action-icon icon-green">
+                  <i class="ti ti-refresh"></i>
+                </div>
+                <span>Rafraîchir</span>
+              </a>
+              <a href="dashboard.html" class="quick-action">
+                <div class="quick-action-icon icon-blue">
+                  <i class="ti ti-layout-dashboard"></i>
+                </div>
+                <span>Dashboard</span>
+              </a>
+              <a href="settings.html" class="quick-action">
+                <div class="quick-action-icon icon-gold">
+                  <i class="ti ti-settings"></i>
+                </div>
+                <span>Paramètres</span>
+              </a>
+              <a href="#" class="quick-action">
+                <div class="quick-action-icon icon-purple">
+                  <i class="ti ti-shield-lock"></i>
+                </div>
+                <span>Admin</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="modal-overlay hidden" id="userModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalUserName">Utilisateur</h2>
+        <button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <div class="modal-loading">Chargement...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

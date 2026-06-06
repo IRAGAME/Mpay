@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mpay — Carte virtuelle Bitcoin Lightning</title>
+  <meta name="description" content="Rechargez votre carte virtuelle Visa/Mastercard via Bitcoin Lightning Network. Rapide, sans banque, accessible partout en Afrique." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-mark">M</div>
+          Mpay
+        </a>
+        <ul class="nav-links">
+          <li><a href="#features">Fonctionnalités</a></li>
+          <li><a href="#how">Comment ça marche</a></li>
+          <li><a href="#wallets">Wallets compatibles</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="auth.html" class="btn btn-ghost">Connexion</a>
+          <a href="auth.html" class="btn btn-primary">Créer un compte</a>
+          <button class="theme-toggle-btn" onclick="toggleTheme()" title="Changer le thème" style="width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.2s">
+            <span class="theme-toggle-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-bg-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+
+        <!-- Left: Text -->
+        <div class="hero-text">
+          <div class="hero-eyebrow animate-fade-up">
+            <span class="badge badge-green">
+              <span class="dot"></span>
+              Propulsé par Bitcoin Lightning
+            </span>
+          </div>
+          <h1 class="hero-title animate-fade-up delay-1">
+            Votre carte<br>
+            <span class="line2">virtuelle <span class="accent">payée en BTC</span></span>
+          </h1>
+          <p class="hero-desc animate-fade-up delay-2">
+            Rechargez en satoshis via Lightning Network et obtenez instantanément une carte Visa ou Mastercard virtuelle utilisable partout dans le monde.
+          </p>
+          <div class="hero-actions animate-fade-up delay-3">
+            <a href="auth.html" class="btn btn-primary btn-lg">
+              <i class="ti ti-bolt"></i>
+              Commencer gratuitement
+            </a>
+            <a href="#how" class="btn btn-outline btn-lg">
+              Voir comment ça marche
+            </a>
+          </div>
+          <div class="hero-stats animate-fade-up delay-3">
+            <div class="stat">
+              <span class="stat-value">~2s</span>
+              <span class="stat-label">Confirmation</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">0%</span>
+              <span class="stat-label">Frais cachés</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">30+</span>
+              <span class="stat-label">Devises</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Card Visual -->
+        <div class="hero-visual animate-fade-up delay-2">
+          <div class="cards-stack animate-float">
+
+            <!-- Balance badge -->
+            <div class="balance-badge">
+              <div class="balance-amount">$248.50</div>
+              <div class="balance-label">Solde disponible</div>
+            </div>
+
+            <!-- Back card (Mastercard) -->
+            <div class="vcard vcard-back">
+              <div class="vcard-header">
+                <div class="vcard-brand">Mpay</div>
+                <div style="display:flex;gap:0;">
+                  <div style="width:28px;height:28px;border-radius:50%;background:#EB001B;opacity:0.9;"></div>
+                  <div style="width:28px;height:28px;border-radius:50%;background:#F79E1B;opacity:0.9;margin-left:-12px;"></div>
+                </div>
+              </div>
+              <div class="vcard-number">•••• •••• •••• 7842</div>
+              <div class="vcard-footer">
+                <div>
+                  <div class="vcard-holder">Titulaire</div>
+                  <div class="vcard-name">Jean Dupont</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="vcard-expiry-label">Expire</div>
+                  <div class="vcard-expiry">09/28</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Front card (Visa) -->
+            <div class="vcard vcard-front">
+              <div class="vcard-header">
+                <div>
+                  <div class="vcard-brand">Mpay</div>
+                  <div class="vcard-chip" style="margin-top:8px;"></div>
+                </div>
+                <div class="visa-logo">VISA</div>
+              </div>
+              <div class="vcard-number">4532 •••• •••• 1234</div>
+              <div class="vcard-footer">
+                <div>
+                  <div class="vcard-holder">Titulaire</div>
+                  <div class="vcard-name">Aimé Ndayishimiye</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="vcard-expiry-label">Expire</div>
+                  <div class="vcard-expiry">12/27</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lightning badge -->
+            <div class="lightning-badge">
+              <span class="lightning-icon">⚡</span>
+              <span class="lightning-text">Rechargé via Lightning</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WALLETS ─── -->
+  <section class="wallets" id="wallets">
+    <div class="container">
+      <p class="wallets-label">Compatible avec tous les wallets Lightning</p>
+      <div class="wallet-logos">
+        <span class="wallet-logo"><span>⚡</span> Blink</span>
+        <span class="wallet-logo"><span>🔵</span> Phoenix</span>
+        <span class="wallet-logo"><span>🟠</span> Muun</span>
+        <span class="wallet-logo"><span>⚡</span> Zeus</span>
+        <span class="wallet-logo"><span>🟡</span> Wallet of Satoshi</span>
+        <span class="wallet-logo"><span>🟢</span> Green</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURES ─── -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features-header">
+        <p class="section-label">Pourquoi Mpay</p>
+        <h2 class="section-title">Tout ce dont vous avez besoin,<br>rien de superflu</h2>
+        <p class="section-subtitle">Une solution simple pour accéder aux paiements en ligne sans compte bancaire traditionnel.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-green">
+            <i class="ti ti-bolt"></i>
+          </div>
+          <h3 class="feature-title">Recharge instantanée</h3>
+          <p class="feature-desc">Envoyez des satoshis via Lightning Network et votre solde se met à jour en moins de 2 secondes. Pas d'attente, pas de délai bancaire.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-gold">
+            <i class="ti ti-credit-card"></i>
+          </div>
+          <h3 class="feature-title">Visa ou Mastercard</h3>
+          <p class="feature-desc">Choisissez votre réseau. Obtenez un numéro de carte, une date d'expiration et un CVV utilisables sur n'importe quelle boutique en ligne.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-blue">
+            <i class="ti ti-world"></i>
+          </div>
+          <h3 class="feature-title">Acceptée partout</h3>
+          <p class="feature-desc">Amazon, Netflix, Airbnb, Google Play… votre carte Mpay fonctionne sur tous les sites qui acceptent Visa ou Mastercard.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-green">
+            <i class="ti ti-shield-lock"></i>
+          </div>
+          <h3 class="feature-title">Sécurité maximale</h3>
+          <p class="feature-desc">Chaque carte est unique et liée à votre compte. Vos données ne sont jamais stockées en clair. CVV dynamique disponible.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-gold">
+            <i class="ti ti-currency-bitcoin"></i>
+          </div>
+          <h3 class="feature-title">Taux en temps réel</h3>
+          <p class="feature-desc">Conversion BTC → USD automatique au meilleur taux disponible via l'API Blink. Toujours transparent, jamais de frais cachés.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-blue">
+            <i class="ti ti-history"></i>
+          </div>
+          <h3 class="feature-title">Historique complet</h3>
+          <p class="feature-desc">Suivez toutes vos recharges et transactions. Exportez vos données à tout moment. Votre argent, votre contrôle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section class="how-it-works" id="how">
+    <div class="container">
+      <div style="text-align:center;">
+        <p class="section-label">Processus</p>
+        <h2 class="section-title">En 4 étapes simples</h2>
+        <p class="section-subtitle" style="margin:0 auto;">De l'inscription à votre premier paiement en ligne en moins de 5 minutes.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h4 class="step-title">Créez votre compte</h4>
+          <p class="step-desc">Inscrivez-vous avec votre email. Aucun document bancaire requis.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h4 class="step-title">Choisissez une carte</h4>
+          <p class="step-desc">Sélectionnez Visa ou Mastercard selon votre besoin.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h4 class="step-title">Rechargez en BTC</h4>
+          <p class="step-desc">Scannez le QR code Lightning avec votre wallet et payez en satoshis.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <h4 class="step-title">Payez partout</h4>
+          <p class="step-desc">Copiez votre numéro de carte et utilisez-le sur n'importe quel site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <span class="badge badge-gold" style="margin-bottom:24px;">
+          <span class="dot"></span>
+          Disponible maintenant
+        </span>
+        <h2 class="cta-title">Prêt à payer avec<br><span style="color:var(--accent)">vos satoshis ?</span></h2>
+        <p class="cta-desc">Rejoignez Mpay et obtenez votre première carte virtuelle gratuitement.</p>
+        <div class="cta-actions">
+          <a href="auth.html" class="btn btn-primary btn-lg">
+            <i class="ti ti-user-plus"></i>
+            Créer mon compte
+          </a>
+          <a href="auth.html" class="btn btn-outline btn-lg">
+            J'ai déjà un compte
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="logo" style="margin-bottom:8px;">
+            <div class="logo-mark" style="width:28px;height:28px;font-size:0.85rem;">M</div>
+            Mpay
+          </div>
+          <p class="footer-text">Carte virtuelle propulsée par Bitcoin Lightning.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#">Confidentialité</a></li>
+          <li><a href="#">Conditions</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <p class="footer-text">© 2026 Mpay. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

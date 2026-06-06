@@ -1,0 +1,879 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   0. LAYOUT DE BASE
+   ────────────────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   1. STRUCTURE DE LA PAGE (LAYOUT)
+   ────────────────────────────────────────────────────────────────────────── */
+.dashboard-body {
+  display: flex;
+  flex-direction: column; /* Alignement vertical : En-tête puis Contenu */
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.dashboard-main {
+  margin-left: 0 !important; /* Supprime l'ancien décalage de la sidebar */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   2. NOUVEL EN-TÊTE DE NAVIGATION HORIZONTAL (Ancienne Sidebar)
+   ────────────────────────────────────────────────────────────────────────── */
+.main-header {
+  width: 100%;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  padding: 0 32px;
+}
+
+.header-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 75px; /* Hauteur de la barre de navigation */
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Aligne Gauche, Milieu et Droite */
+  gap: 24px;
+}
+
+/* Bloc Logo (Gauche) */
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.sidebar-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Zone des onglets de navigation (Milieu) */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  justify-content: center; /* Centre parfaitement les menus */
+}
+
+.header-nav .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav .nav-item i {
+  font-size: 1.1rem;
+}
+
+.header-nav .nav-item:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.header-nav .nav-item.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(0, 229, 160, 0.15);
+}
+
+/* Bloc Profil Utilisateur (Droite) */
+.header-user-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0, 229, 160, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.user-info {
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.user-email {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.logout-btn {
+  display: none;
+}
+
+.header-logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all .2s;
+  flex-shrink: 0;
+}
+
+.header-logout-btn:hover {
+  border-color: #f87171;
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.08);
+}
+
+/* Éléments masqués devenus inutiles dans l'en-tête horizontal */
+.sidebar-close, .sidebar-overlay, .menu-btn {
+  display: none !important;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   3. ANCIENNE TOP BAR (Désormais sous-en-tête salutation)
+   ────────────────────────────────────────────────────────────────────────── */
+.dash-header {
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.dash-header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+.dash-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dash-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.notif-btn {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 8px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.notif-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   4. ZONE DE CONTENU CENTRAL & ANIMATIONS
+   ────────────────────────────────────────────────────────────────────────── */
+.dash-content {
+  padding: 32px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Animation d'apparition native ultra-stable (Corrige le bug graphique) */
+@keyframes SafeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-card, .panel, .quick-action {
+  opacity: 0;
+  animation: SafeFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Différés d'apparition pour un effet de cascade propre */
+.stats-row > :nth-child(1) { animation-delay: 0.04s; }
+.stats-row > :nth-child(2) { animation-delay: 0.08s; }
+.stats-row > :nth-child(3) { animation-delay: 0.12s; }
+.stats-row > :nth-child(4) { animation-delay: 0.16s; }
+.mid-row .card-panel { animation-delay: 0.2s; }
+.mid-row .panel-col > :nth-child(1) { animation-delay: 0.24s; }
+.mid-row .panel-col > :nth-child(2) { animation-delay: 0.28s; }
+.chart-panel { animation-delay: 0.32s; }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   5. BLOCS DE STATISTIQUES (STATS ROW)
+   ────────────────────────────────────────────────────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.stat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.stat-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.icon-green  { background: var(--accent-dim); color: var(--accent); }
+.icon-gold   { background: var(--gold-dim); color: var(--gold); }
+.icon-blue   { background: rgba(59, 130, 246, 0.1); color: #60a5fa; }
+.icon-purple { background: rgba(139, 92, 246, 0.1); color: #a78bfa; }
+
+.stat-card-trend {
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 100px;
+}
+
+.trend-up {
+  background: rgba(0, 229, 160, 0.1);
+  color: var(--accent);
+}
+
+.stat-card-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-card-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.stat-card-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.stat-card-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #00ffba);
+  border-radius: 2px;
+}
+
+.stat-card-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.stat-active {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   6. ZONE CENTRALE DEUX COLONNES (MID ROW)
+   ────────────────────────────────────────────────────────────────────────── */
+.mid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.panel-link {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.panel-link:hover {
+  opacity: 0.8;
+}
+
+/* Carte Bancaire Virtuelle */
+.vcard-display {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.vcard {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1e38 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.vcard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.vcard-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.vcard-chip {
+  width: 36px;
+  height: 26px;
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  border-radius: 4px;
+}
+
+.visa-logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+.vcard-number {
+  font-family: monospace;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  margin: 14px 0;
+}
+
+.vcard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.vcard-holder, .vcard-expiry-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vcard-name, .vcard-expiry {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Boutons d'actions de carte */
+.card-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.card-action-btn {
+  flex: 1;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.card-action-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.card-action-primary {
+  background: var(--accent-dim);
+  border-color: rgba(0, 229, 160, 0.2);
+  color: var(--accent);
+}
+
+.card-action-primary:hover {
+  background: rgba(0, 229, 160, 0.18);
+}
+
+/* Grille d'actions rapides */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.quick-action:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.quick-action-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.quick-action span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Liste des Transactions */
+.txn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.txn-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.txn-item:hover {
+  background: var(--bg-elevated);
+}
+
+.txn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.txn-icon-in  { background: var(--accent-dim); color: var(--accent); }
+.txn-icon-out { background: rgba(248, 113, 113, 0.1); color: #f87171; }
+
+.txn-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.txn-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.txn-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.txn-amount {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.txn-amount-in  { color: var(--accent); }
+.txn-amount-out { color: #f87171; }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   7. BLOC GRAPHIQUE ACTIVITÉ (CHART PANEL)
+   ────────────────────────────────────────────────────────────────────────── */
+.chart-legend {
+  display: flex;
+  gap: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-in  .legend-dot { background: var(--accent); }
+.legend-out .legend-dot { background: #f87171; }
+
+.chart-container {
+  height: 200px;
+  position: relative;
+  width: 100%;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   8. RESPONSIVE DESIGN (TABLETTES & MOBILES)
+   ────────────────────────────────────────────────────────────────────────── */
+/* ──────────────────────────────────────────────────────────────────────────
+   8. RESPONSIVE PROFESSIONNEL — TOUS LES PÉRIPHÉRIQUES
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ≥ 1200px — Rien à changer, grille 4 colonnes */
+@media (max-width: 1200px) {
+  .stats-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* ≤ 980px — Tablette / petit laptop */
+@media (max-width: 980px) {
+  .main-header { padding: 0 16px; }
+  .header-nav .nav-item span { display: none; }
+  .header-nav .nav-item { padding: 10px 12px; }
+  .header-user { display: none; }
+  .header-logout-btn { width: 40px; height: 40px; }
+  .notif-btn { display: none; }
+}
+
+/* ≤ 880px — Collapse des colonnes */
+@media (max-width: 880px) {
+  .mid-row { grid-template-columns: 1fr; }
+  .dash-header { padding: 18px 16px; }
+  .dash-content { padding: 16px; }
+  .stats-row { gap: 14px; }
+}
+
+/* ≤ 700px — Petite tablette / grande mobile */
+@media (max-width: 700px) {
+  .header-container { gap: 10px; }
+  .header-nav { gap: 2px; }
+  .header-nav .nav-item { padding: 8px 10px; }
+  .dash-header-right .header-badge:not(.rate-badge) { display: none; }
+  .stat-card { padding: 18px; }
+  .stat-card-value { font-size: 1.5rem; }
+  .chart-container { height: 140px; }
+  .chart-legend { gap: 10px; }
+  .legend-item { font-size: 0.72rem; }
+  .panel { padding: 18px; }
+}
+
+/* ≤ 600px — Mobile standard */
+@media (max-width: 600px) {
+  .header-nav {
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .header-nav::-webkit-scrollbar { display: none; }
+  .header-nav .nav-item {
+    padding: 8px 10px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .header-nav .nav-item i { font-size: 1.15rem; }
+  .stats-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-main { grid-column: span 2; }
+  .stat-card-header { margin-bottom: 10px; }
+  .stat-card-value { font-size: 1.3rem; margin-bottom: 4px; }
+  .stat-card-label { font-size: 0.75rem; margin-bottom: 8px; }
+  .stat-card-trend { font-size: 0.65rem; padding: 2px 6px; }
+  .stat-card-bar { height: 3px; margin-bottom: 6px; }
+  .stat-card-sub { font-size: 0.65rem; }
+  .quick-actions { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .quick-action { padding: 14px 8px; min-height: 72px; }
+  .quick-action-icon { width: 36px; height: 36px; font-size: 1rem; }
+  .quick-action span { font-size: 0.72rem; }
+  .dash-subtitle { font-size: 0.78rem; }
+  .panel-title { font-size: 0.9rem; }
+  .panel-link { font-size: 0.72rem; }
+  .panel-header { margin-bottom: 14px; }
+  .txn-item { padding: 8px 6px; }
+  .txn-icon { width: 32px; height: 32px; font-size: 0.8rem; }
+  .txn-name { font-size: 0.8rem; }
+  .txn-date { font-size: 0.68rem; }
+  .txn-amount { font-size: 0.82rem; }
+  .card-action-btn { height: 38px; font-size: 0.78rem; }
+}
+
+/* ≤ 480px — Petit mobile */
+@media (max-width: 480px) {
+  .main-header { padding: 0 8px; }
+  .header-container { gap: 6px; height: 64px; }
+  .header-nav .nav-item { padding: 6px 8px; }
+  .header-nav .nav-item i { font-size: 1.1rem; }
+  .logo-mark { width: 30px; height: 30px; font-size: 0.85rem; border-radius: 8px; }
+  .header-logo-text, .sidebar-logo-text { display: none; }
+  .header-logout-btn { width: 36px; height: 36px; font-size: 1rem; }
+  .dash-header {
+    padding: 14px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .dash-header-right {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .dash-header-right .header-badge { padding: 4px 10px; font-size: 0.7rem; }
+  .dash-title { font-size: 1.15rem; }
+  .dash-subtitle { font-size: 0.75rem; }
+  .dash-content { padding: 12px; gap: 12px; }
+  .stats-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-main { grid-column: span 2; }
+  .stat-card { padding: 14px; border-radius: var(--radius-lg); }
+  .stat-card-icon { width: 34px; height: 34px; font-size: 0.95rem; }
+  .stat-card-value { font-size: 1.2rem; }
+  .stat-card-label { font-size: 0.7rem; }
+  .stat-card-trend { display: none; }
+  .panel { padding: 14px; border-radius: var(--radius-lg); }
+  .mid-row { gap: 12px; }
+  .panel-col { gap: 12px; }
+  .quick-actions { gap: 8px; }
+  .quick-action { padding: 10px 6px; min-height: 64px; }
+  .vcard { max-width: 100% !important; height: 170px !important; padding: 14px !important; }
+  .vcard-number { font-size: 1rem !important; margin: 8px 0 !important; }
+  .vcard-brand { font-size: 1rem !important; }
+  .vcard-chip { width: 28px !important; height: 20px !important; }
+  .visa-logo { font-size: 1rem !important; }
+  .vcard-name, .vcard-expiry { font-size: 0.72rem !important; }
+  .card-actions { gap: 8px; flex-direction: column; }
+  .card-action-btn { height: 36px; font-size: 0.75rem; }
+  .card-panel .panel-header .panel-link { font-size: 0.68rem; }
+  .chart-container { height: 120px; }
+}
+
+/* ≤ 380px — Très petit mobile (iPhone SE, Galaxy S8) */
+@media (max-width: 380px) {
+  .header-nav .nav-item { padding: 6px; min-width: 38px; }
+  .header-nav .nav-item i { font-size: 1rem; }
+  .header-logout-btn { width: 32px; height: 32px; }
+  .dash-header { padding: 10px 8px; }
+  .dash-content { padding: 8px; gap: 10px; }
+  .stat-card { padding: 12px; }
+  .stat-card-icon { width: 30px; height: 30px; font-size: 0.85rem; }
+  .stat-card-value { font-size: 1.1rem; }
+  .panel { padding: 12px; }
+  .quick-action { min-height: 56px; padding: 8px 4px; }
+  .quick-action-icon { width: 32px; height: 32px; font-size: 0.9rem; }
+  .quick-action span { font-size: 0.65rem; }
+  .txn-item { padding: 6px 4px; gap: 8px; }
+  .txn-icon { width: 28px; height: 28px; font-size: 0.75rem; }
+  .txn-name { font-size: 0.75rem; }
+  .txn-amount { font-size: 0.75rem; }
+  .vcard { height: 150px !important; padding: 10px !important; }
+  .vcard-number { font-size: 0.85rem !important; letter-spacing: 1px !important; }
+  .vcard-chip { display: none !important; }
+  .chart-container { height: 100px; }
+}

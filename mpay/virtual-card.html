@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mpay — Ma carte virtuelle</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/virtual-card.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+</head>
+
+<body class="dashboard-body">
+
+    <header class="main-header" id="mainHeader">
+    <div class="header-container">
+      
+      <!-- À Gauche : Logo -->
+      <a href="index.html" class="logo header-logo">
+        <div class="logo-mark">M</div>
+        <span class="sidebar-logo-text">Mpay</span>
+      </a>
+
+      <!-- Au Milieu : Liens de Navigation Horizontaux -->
+      <nav class="header-nav">
+        <a href="dashboard.html" class="nav-item">
+          <i class="ti ti-layout-dashboard"></i>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="virtual-card.html" class="nav-item active">
+          <i class="ti ti-credit-card"></i>
+          <span>Ma carte</span>
+        </a>
+        <a href="recharge.html" class="nav-item">
+          <i class="ti ti-bolt"></i>
+          <span>Recharger</span>
+        </a>
+        <a href="history.html" class="nav-item">
+          <i class="ti ti-history"></i>
+          <span>Historique</span>
+        </a>
+        <a href="admin.html" class="nav-item">
+          <i class="ti ti-shield-lock"></i>
+          <span>Admin</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <i class="ti ti-settings"></i>
+          <span>Paramètres</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ti ti-help-circle"></i>
+          <span>Support</span>
+        </a>
+      </nav>
+
+      <!-- À Droite : Utilisateur & Déconnexion -->
+      <div class="header-user-block">
+          <div class="header-user" onclick="window.location.href='settings.html'" style="cursor:pointer;">
+            <div class="user-avatar">AN</div>
+            <div class="user-info">
+              <div class="user-name">Aimé N.</div>
+              <div class="user-email">aime@mpay.bi</div>
+            </div>
+          </div>
+      </div>
+
+    </div>
+  </header>
+    <!-- Bloc Principal (100% largeur) -->
+    <main class="dashboard-main">
+
+        <!-- Sous-en-tête de la page -->
+        <div class="dash-header">
+            <div class="dash-header-left">
+                <h1 class="dash-title">Ma carte virtuelle</h1>
+                <p class="dash-subtitle">Gerez vos identifiants de paiement et controlez la securite de votre carte</p>
+            </div>
+            <div class="dash-header-right">
+                <div class="header-badge">
+                    <i class="ti ti-clock"></i> <span id="currentTime">--:--</span>
+                </div>
+                <div class="header-badge rate-badge">
+                    <i class="ti ti-lock"></i> <span>Statut : Securise</span>
+                </div>
+                <button class="theme-toggle-btn" onclick="toggleTheme()" title="Changer le thème" style="width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.2s">
+                    <span class="theme-toggle-icon">🌙</span>
+                </button>
+                <button class="header-logout-btn" onclick="logout()" title="Déconnexion">
+                    <i class="ti ti-logout"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenu de la carte -->
+        <div class="dash-content">
+            <div class="vc-layout">
+
+                <!-- Zone Gauche : Sélecteur & Carte -->
+                <div class="vc-main-panel">
+
+                    <!-- Sélecteur de réseau bancaire -->
+                    <div class="network-selector">
+                        <button class="network-btn active" id="netVisa">
+                            <i class="ti ti-brand-visa"></i> Visa Card
+                        </button>
+                        <button class="network-btn" id="netMastercard">
+                            <i class="ti ti-brand-mastercard"></i> Mastercard
+                        </button>
+                    </div>
+
+                    <!-- Affichage Visuel Premium (Mode Clair) -->
+                    <div class="vcard-container">
+                        <div class="card-glow-wrapper light-theme">
+                            <div class="card-front" id="cardFront">
+                                <div class="card-bg-design"></div>
+
+                                <div class="card-front-header">
+                                    <!-- Logo Mpay à gauche -->
+                                    <div class="card-mpay-logo">
+                                        <div class="mpay-mark">M</div>
+                                        <span class="mpay-text">Mpay</span>
+                                    </div>
+                                    <!-- Logo dynamique du réseau à droite -->
+                                    <div id="cardBrandLogo" class="brand-logo"><img src="img/visa.webp" alt="Visa" class="brand-logo-img" /></div>
+                                </div>
+
+                                <div class="card-middle-row">
+                                    <!-- Puce dorée -->
+                                    <div class="card-front-chip">
+                                        <div class="chip-inner-grid">
+                                            <span class="chip-line"></span>
+                                            <span class="chip-line"></span>
+                                            <span class="chip-line"></span>
+                                            <span class="chip-line"></span>
+                                        </div>
+                                    </div>
+                                    <!-- Sans contact -->
+                                    <div class="nfc-icon">
+                                        <i class="ti ti-antenna-bars-5"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Numéro principal texturé -->
+                                <div class="card-front-number" id="cardNumber">•••• •••• •••• ••••</div>
+
+                                <div class="card-front-footer">
+                                    <div class="card-holder-group">
+                                        <span class="card-meta-label">Titulaire</span>
+                                        <div class="card-meta-value" id="cardHolder">—</div>
+                                    </div>
+                                    <div class="card-expiry-group">
+                                        <span class="card-meta-label">Expire fin</span>
+                                        <div class="card-meta-value" id="cardExpiry">••/••</div>
+                                    </div>
+                                    <div class="card-cvv-group">
+                                        <span class="card-meta-label">CVV</span>
+                                        <div class="card-meta-value" id="cardCvv">•••</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions de contrôle -->
+                    <div class="card-controls-grid">
+                        <button class="control-action-btn" id="btnReveal">
+                            <i class="ti ti-eye"></i> Voir les infos
+                        </button>
+                        <button class="control-action-btn" id="btnCopyCardNumber">
+                            <i class="ti ti-copy"></i> Copier le numéro
+                        </button>
+                        <button class="control-action-btn" id="btnFreeze">
+                            <i class="ti ti-snowflake"></i> Bloquer la carte
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Zone Droite : Informations latérale -->
+                <div class="vc-side-panels">
+
+                    <div class="vc-panel usages-panel">
+                        <h3 class="vc-panel-title">Usages acceptés</h3>
+                        <div class="usable-grid">
+                            <div class="usable-item">
+                                <i class="ti ti-brand-netflix"></i>
+                                <span>Streaming</span>
+                            </div>
+                            <div class="usable-item">
+                                <i class="ti ti-cloud"></i>
+                                <span>Cloud / SaaS</span>
+                            </div>
+                            <div class="usable-item">
+                                <i class="ti ti-device-gamepad"></i>
+                                <span>Gaming</span>
+                            </div>
+                            <div class="usable-item">
+                                <i class="ti ti-plane"></i>
+                                <span>Voyage</span>
+                            </div>
+                            <div class="usable-item">
+                                <i class="ti ti-ad"></i>
+                                <span>Publicité</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vc-panel security-tips">
+                        <h3 class="vc-panel-title">
+                            <i class="ti ti-shield-lock" style="color:var(--accent)"></i>
+                            Conseils de sécurité
+                        </h3>
+                        <ul class="tips-list">
+                            <li>Ne partagez jamais votre CVV par message</li>
+                            <li>Bloquez la carte immédiatement si compromise</li>
+                            <li>Vérifiez l'historique régulièrement</li>
+                            <li>Utilisez uniquement sur des sites HTTPS</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/virtual-card.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+
+</html>

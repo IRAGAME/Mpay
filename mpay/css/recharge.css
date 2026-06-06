@@ -1,0 +1,1055 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   1. AJUSTEMENT DE LA MISE EN PAGE DU TABLEAU DE BORD (LAYOUT)
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Supprime définitivement l'ancien espace réservé à la barre latérale gauche */
+.dashboard-main {
+  margin-left: 0 !important;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Centre et ajuste la zone de contenu sous l'en-tête horizontal */
+.dash-content {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* Grille principale de la page recharge */
+.recharge-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   2. PANNEAUX ET BLOCS COMMUNS (PANELS)
+   ────────────────────────────────────────────────────────────────────────── */
+.r-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.r-panel.hidden { 
+  display: none; 
+}
+
+.r-step-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.r-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0, 229, 160, 0.25);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.r-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.r-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   3. ÉTAPE 1 : CONFIGURATION DU MONTANT (PRESETS & INPUT)
+   ────────────────────────────────────────────────────────────────────────── */
+.recharge-card-selector {
+  display: none;
+  margin-bottom: 18px;
+}
+
+.recharge-card-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.recharge-card-options {
+  display: flex;
+  gap: 10px;
+}
+
+.recharge-card-option {
+  flex: 1;
+  height: 44px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.recharge-card-option:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.recharge-card-option.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.amount-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.preset-btn {
+  height: 46px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.preset-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.preset-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.input-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-currency {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  padding: 2px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.amount-input {
+  width: 100%;
+  height: 60px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0 60px 0 20px;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.amount-input:focus {
+  border-color: var(--accent);
+}
+
+.amount-input::-webkit-inner-spin-button,
+.amount-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.sats-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.sats-preview i {
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.rate-update-badge {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Boutons globaux */
+.btn {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   4. ÉTAPE 2 : ZONE FACTURE ET QR CODE
+   ────────────────────────────────────────────────────────────────────────── */
+.qr-container-layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.qr-box-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 216px;
+  flex-shrink: 0;
+}
+
+.qr-box {
+  width: 216px;
+  height: 216px;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.qr-box canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.qr-loading {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 19, 28, 0.85);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.qr-box.waiting .qr-loading {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(0, 229, 160, 0.1);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.countdown-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-elevated);
+  border-radius: 2px;
+  margin: 16px 0 8px;
+  overflow: hidden;
+}
+
+.countdown-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+.countdown-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.qr-details {
+  flex: 1;
+}
+
+.invoice-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.invoice-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.invoice-summary {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding: 4px 0;
+}
+
+.summary-row strong {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.summary-row .text-accent {
+  color: var(--accent);
+}
+
+.copy-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.copy-input {
+  flex: 1;
+  height: 40px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-family: monospace;
+  outline: none;
+}
+
+.btn-copy {
+  height: 40px;
+  padding: 0 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-copy:hover {
+  border-color: var(--border-hover);
+}
+
+.qr-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-check {
+  flex: 1;
+  height: 42px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0, 229, 160, 0.2);
+  color: var(--accent);
+}
+
+.btn-check:hover {
+  background: rgba(0, 229, 160, 0.18);
+}
+
+.btn-cancel {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: color 0.2s;
+}
+
+.btn-cancel:hover {
+  color: #F87171;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   5. ÉTAPE 3 : PANNEAU DE SUCCÈS
+   ────────────────────────────────────────────────────────────────────────── */
+.success-panel {
+  text-align: center;
+  padding: 40px 28px;
+}
+
+.success-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.success-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.success-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 480px;
+  margin: 0 auto 28px;
+}
+
+.success-receipt {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  max-width: 400px;
+  margin: 0 auto 28px;
+  text-align: left;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 8px 0;
+}
+
+.receipt-val {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.receipt-val.text-accent {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.receipt-row.border-top {
+  border-top: 1px dashed var(--border);
+  margin-top: 8px;
+  padding-top: 12px;
+}
+
+.receipt-val.highlight {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.success-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.success-actions .btn {
+  min-width: 180px;
+}
+
+.success-actions .btn-secondary {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.success-actions .btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   6. COLONNE DE DROITE (SIDE PANELS)
+   ────────────────────────────────────────────────────────────────────────── */
+.recharge-side-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-panel-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+/* Recharges récentes */
+.mini-txn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mini-txn-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mini-txn-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.mini-txn-info {
+  flex: 1;
+}
+
+.mini-txn-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.mini-txn-date {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.mini-txn-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 100px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(0, 229, 160, 0.15);
+}
+
+/* Sécurité */
+.security-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.security-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.security-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.security-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.security-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   7. RESPONSIVE DESIGN (TABLETTES & MOBILES)
+   ────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .recharge-layout { grid-template-columns: 1fr; }
+  .dash-content { padding: 16px; }
+}
+
+@media (max-width: 700px) {
+  .r-title { font-size: 1.2rem; }
+  .r-desc { font-size: 0.82rem; margin-bottom: 18px; }
+  .r-panel { padding: 20px; }
+  .invoice-title { font-size: 1.05rem; }
+  .recharge-side-panels { gap: 14px; }
+}
+
+@media (max-width: 600px) {
+  .r-panel { padding: 18px; margin-bottom: 12px; }
+  .r-title { font-size: 1.1rem; }
+  .r-desc { font-size: 0.78rem; }
+  .amount-presets { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .preset-btn { height: 42px; font-size: 0.88rem; }
+  .amount-input { height: 52px; font-size: 1.5rem; padding: 0 50px 0 16px; }
+  .input-currency { font-size: 0.78rem; right: 14px; }
+  .sats-preview { flex-direction: column; gap: 4px; align-items: flex-start; font-size: 0.8rem; padding: 10px 14px; }
+  .btn-generate { height: 46px; font-size: 0.85rem; }
+  .qr-container-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .qr-box-wrapper { width: 100%; max-width: 200px; }
+  .qr-box { width: 200px; height: 200px; padding: 10px; }
+  .qr-details { width: 100%; }
+  .summary-row { font-size: 0.78rem; }
+  .summary-row strong { font-size: 0.85rem; }
+  .invoice-subtitle { font-size: 0.78rem; }
+  .copy-box { flex-direction: column; gap: 6px; }
+  .copy-input { height: 38px; font-size: 0.72rem; }
+  .btn-copy { height: 38px; font-size: 0.78rem; justify-content: center; }
+  .qr-actions { flex-direction: column; gap: 8px; }
+  .btn-check { width: 100%; height: 44px; }
+  .btn-cancel { width: 100%; text-align: center; padding: 10px; }
+  .success-panel { padding: 28px 18px; }
+  .success-title { font-size: 1.25rem; }
+  .success-desc { font-size: 0.82rem; }
+  .receipt-row { font-size: 0.8rem; }
+  .receipt-val.highlight { font-size: 0.95rem; }
+}
+
+@media (max-width: 480px) {
+  .dash-content { padding: 12px; }
+  .r-panel { padding: 16px; border-radius: var(--radius-lg); }
+  .r-step-badge { font-size: 0.78rem; margin-bottom: 16px; }
+  .r-step-num { width: 22px; height: 22px; font-size: 0.7rem; }
+  .r-title { font-size: 1rem; }
+  .amount-presets { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .preset-btn { height: 38px; font-size: 0.82rem; }
+  .amount-input { height: 46px; font-size: 1.3rem; padding: 0 45px 0 12px; }
+  .input-currency { font-size: 0.72rem; right: 12px; }
+  .sats-preview { font-size: 0.75rem; padding: 8px 12px; }
+  .btn-generate { height: 42px; font-size: 0.8rem; }
+  .qr-box { width: 180px; height: 180px; }
+  .qr-box-wrapper { max-width: 180px; }
+  .countdown-text { font-size: 0.7rem; }
+  .invoice-title { font-size: 0.95rem; }
+  .qr-details { text-align: center; }
+  .summary-row, .copy-box { text-align: left; }
+  .copy-input { font-size: 0.68rem; height: 36px; }
+  .success-panel { padding: 24px 14px; }
+  .success-icon-wrapper { width: 48px; height: 48px; font-size: 1.8rem; }
+  .success-title { font-size: 1.1rem; }
+  .success-desc { font-size: 0.78rem; }
+  .success-receipt { padding: 12px 14px; }
+  .receipt-row { font-size: 0.75rem; padding: 6px 0; }
+  .recharge-side-panels { gap: 12px; }
+  .side-panel-title { font-size: 0.85rem; }
+  .mini-txn-icon { width: 28px; height: 28px; font-size: 0.75rem; }
+  .mini-txn-name { font-size: 0.75rem; }
+}
+
+@media (max-width: 380px) {
+  .r-panel { padding: 12px; }
+  .r-title { font-size: 0.92rem; }
+  .preset-btn { height: 34px; font-size: 0.78rem; }
+  .amount-input { height: 42px; font-size: 1.15rem; padding: 0 40px 0 10px; }
+  .input-currency { font-size: 0.68rem; right: 10px; }
+  .sats-preview { font-size: 0.7rem; padding: 6px 10px; }
+  .btn-generate { height: 38px; font-size: 0.75rem; }
+  .qr-box { width: 160px; height: 160px; padding: 8px; }
+  .qr-box-wrapper { max-width: 160px; }
+  .invoice-summary { padding: 8px 12px; }
+  .summary-row strong { font-size: 0.78rem; }
+  .success-icon-wrapper { width: 40px; height: 40px; font-size: 1.5rem; }
+  .success-title { font-size: 1rem; }
+  .success-receipt { padding: 10px 12px; }
+  .security-item { gap: 8px; }
+  .security-icon { width: 30px; height: 30px; font-size: 0.85rem; }
+  .security-label { font-size: 0.72rem; }
+  .security-desc { font-size: 0.65rem; }
+}
+
+@media (max-width: 768px) {
+  .activate-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .activate-card-preview {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .activate-card-visual { padding: 16px; min-height: 170px; }
+  .activate-card-number { font-size: 1.05rem; padding: 12px 0; }
+  .activate-brand { font-size: 0.95rem; }
+  .activate-network { font-size: 0.8rem; }
+  .activate-value { font-size: 0.78rem; }
+  .activate-type-btn { height: 44px; font-size: 0.82rem; }
+  .activate-actions { flex-direction: column; }
+  .activate-actions .btn-cancel { width: 100%; text-align: center; padding: 12px; }
+  .activate-notice { font-size: 0.76rem; }
+}
+
+@media (max-width: 480px) {
+  .activate-card-preview { max-width: 100%; }
+  .activate-card-visual { padding: 14px; min-height: 160px; border-radius: var(--radius-md); }
+  .activate-card-number { font-size: 0.95rem; letter-spacing: 1.5px; padding: 10px 0; }
+  .activate-brand { font-size: 0.88rem; }
+  .activate-network { font-size: 0.75rem; }
+  .activate-card-footer { gap: 10px; }
+  .activate-label { font-size: 0.58rem; }
+  .activate-value { font-size: 0.75rem; }
+  .activate-details h3 { font-size: 0.9rem; }
+  .activate-type-selector { gap: 8px; margin-bottom: 14px; }
+  .activate-type-btn { height: 42px; font-size: 0.78rem; }
+  .activate-summary { padding: 10px 12px; }
+  .activate-summary-row { font-size: 0.78rem; }
+  .activate-summary-row strong { font-size: 0.85rem; }
+  .activate-actions .btn { font-size: 0.82rem; height: 44px; }
+  .activate-notice { font-size: 0.72rem; gap: 4px; margin-bottom: 14px; }
+}
+
+@media (max-width: 380px) {
+  .activate-card-visual { padding: 10px; min-height: 140px; }
+  .activate-card-number { font-size: 0.82rem; letter-spacing: 1px; padding: 8px 0; }
+  .activate-card-footer { gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .activate-label { font-size: 0.5rem; }
+  .activate-value { font-size: 0.68rem; }
+  .activate-type-selector { flex-direction: column; gap: 4px; }
+  .activate-type-btn { height: 38px; font-size: 0.75rem; }
+  .activate-actions .btn { height: 40px; font-size: 0.78rem; }
+}
+  .dash-content {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .qr-container-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .qr-box-wrapper {
+    width: 100%;
+    max-width: 216px;
+  }
+  .qr-details {
+    width: 100%;
+    text-align: center;
+  }
+  .summary-row, .copy-box {
+    text-align: left;
+  }
+  .qr-actions {
+    justify-content: center;
+  }
+  .amount-presets {
+    grid-template-columns: repeat(2, 1fr); /* Grille 2x2 sur mobile */
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   8. ÉTAPE D'ACTIVATION DE CARTE
+   ────────────────────────────────────────────────────────────────────────── */
+.activate-layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.activate-card-preview {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+.activate-card-visual {
+  background: linear-gradient(135deg, #1a2332, #2a3a4e);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  color: #fff;
+  min-height: 196px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.activate-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.activate-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.activate-network {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.activate-card-number {
+  font-family: 'Courier New', monospace;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 16px 0;
+}
+
+.activate-card-footer {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.activate-label {
+  font-size: 0.65rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.activate-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.activate-details {
+  flex: 1;
+}
+
+.activate-details h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.activate-type-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.activate-type-btn {
+  flex: 1;
+  height: 44px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.activate-type-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.activate-type-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.activate-summary {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.activate-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 4px 0;
+}
+
+.activate-summary-row strong {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.activate-notice {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.activate-notice i {
+  color: var(--accent);
+  margin-top: 1px;
+}
+
+.activate-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.activate-actions .btn {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .activate-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .activate-card-preview {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .activate-card-visual { padding: 16px; min-height: 170px; }
+  .activate-card-number { font-size: 1.05rem; padding: 12px 0; }
+  .activate-brand { font-size: 0.95rem; }
+  .activate-network { font-size: 0.8rem; }
+  .activate-value { font-size: 0.78rem; }
+  .activate-type-btn { height: 40px; font-size: 0.8rem; }
+  .activate-actions { flex-direction: column; }
+  .activate-actions .btn-cancel { width: 100%; text-align: center; padding: 12px; }
+}
+
+@media (max-width: 400px) {
+  .activate-card-visual { padding: 12px; min-height: 150px; }
+  .activate-card-number { font-size: 0.9rem; letter-spacing: 1px; padding: 10px 0; }
+  .activate-card-footer { gap: 8px; flex-wrap: wrap; }
+  .activate-label { font-size: 0.55rem; }
+  .activate-value { font-size: 0.72rem; }
+  .activate-type-selector { flex-direction: column; gap: 6px; }
+  .activate-notice { font-size: 0.72rem; }
+  .activate-actions .btn { font-size: 0.82rem; }
+}

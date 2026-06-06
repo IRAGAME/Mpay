@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mpay — Connexion / Inscription</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="auth-body">
+
+  <!-- ─── BACKGROUND ─── -->
+  <div class="auth-bg">
+    <div class="auth-bg-glow"></div>
+    <div class="auth-bg-grid"></div>
+  </div>
+
+  <!-- ─── TOP BAR ─── -->
+  <header class="auth-header">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">M</div>
+      Mpay
+    </a>
+    <a href="index.html" class="btn btn-ghost" style="font-size:0.85rem;padding:8px 16px;">
+      <i class="ti ti-arrow-left"></i>
+      Retour
+    </a>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" title="Changer le thème" style="width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.2s">
+      <span class="theme-toggle-icon">🌙</span>
+    </button>
+  </header>
+
+  <!-- ─── MAIN ─── -->
+  <main class="auth-main">
+
+    <!-- Left panel: Visual -->
+    <div class="auth-panel-left">
+      <div class="auth-card-preview">
+        <div class="preview-card">
+          <div class="preview-card-header">
+            <span class="preview-brand">Mpay</span>
+            <span class="preview-visa">VISA</span>
+          </div>
+          <div class="preview-chip"></div>
+          <div class="preview-number">4532 •••• •••• ••••</div>
+          <div class="preview-footer">
+            <div>
+              <div class="preview-label">Titulaire</div>
+              <div class="preview-name" id="previewName">Votre nom</div>
+            </div>
+            <div style="text-align:right">
+              <div class="preview-label">Expire</div>
+              <div class="preview-expiry">12/27</div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-info">
+          <div class="preview-info-item">
+            <i class="ti ti-bolt" style="color:var(--accent)"></i>
+            <span>Rechargeable via Lightning</span>
+          </div>
+          <div class="preview-info-item">
+            <i class="ti ti-world" style="color:var(--accent)"></i>
+            <span>Acceptée partout dans le monde</span>
+          </div>
+          <div class="preview-info-item">
+            <i class="ti ti-shield-lock" style="color:var(--accent)"></i>
+            <span>Sécurisée et chiffrée</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel: Forms -->
+    <div class="auth-panel-right">
+      <div class="auth-form-container">
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">
+            Connexion
+          </button>
+          <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">
+            Inscription
+          </button>
+          <div class="auth-tab-indicator" id="tabIndicator"></div>
+        </div>
+
+        <!-- ── LOGIN FORM ── -->
+        <div class="auth-form" id="form-login">
+          <div class="form-header">
+            <h1 class="form-title">Bon retour 👋</h1>
+            <p class="form-subtitle">Connectez-vous à votre compte Mpay</p>
+          </div>
+
+          <form onsubmit="handleLogin(event)" novalidate>
+
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Adresse email</label>
+              <div class="input-wrapper">
+                <i class="ti ti-mail input-icon"></i>
+                <input
+                  type="email"
+                  id="loginEmail"
+                  class="form-input"
+                  placeholder="vous@exemple.com"
+                  autocomplete="email"
+                />
+              </div>
+              <span class="form-error" id="loginEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label class="form-label" for="loginPassword">Mot de passe</label>
+                <a href="#" class="form-link">Mot de passe oublié ?</a>
+              </div>
+              <div class="input-wrapper">
+                <i class="ti ti-lock input-icon"></i>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  class="form-input"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                />
+                <button type="button" class="input-toggle" onclick="togglePassword('loginPassword', this)">
+                  <i class="ti ti-eye"></i>
+                </button>
+              </div>
+              <span class="form-error" id="loginPasswordError"></span>
+            </div>
+
+            <div class="form-group" style="flex-direction:row;align-items:center;gap:10px;">
+              <input type="checkbox" id="rememberMe" class="form-checkbox" />
+              <label for="rememberMe" class="form-label" style="margin:0;cursor:pointer;font-size:0.875rem;">
+                Se souvenir de moi
+              </label>
+            </div>
+
+            <button type="submit" class="btn-submit" id="loginBtn">
+              <span class="btn-submit-text">Se connecter</span>
+              <span class="btn-submit-loader" style="display:none;">
+                <i class="ti ti-loader-2 spin"></i>
+              </span>
+            </button>
+
+            <div class="form-divider">
+              <span>ou</span>
+            </div>
+
+            <button type="button" class="btn-social" onclick="switchTab('signup')">
+              <i class="ti ti-user-plus"></i>
+              Créer un nouveau compte
+            </button>
+
+          </form>
+        </div>
+
+        <!-- ── SIGNUP FORM ── -->
+        <div class="auth-form hidden" id="form-signup">
+          <div class="form-header">
+            <h1 class="form-title">Créer un compte</h1>
+            <p class="form-subtitle">Obtenez votre carte virtuelle gratuitement</p>
+          </div>
+
+          <form onsubmit="handleSignup(event)" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="firstName">Prénom</label>
+                <div class="input-wrapper">
+                  <i class="ti ti-user input-icon"></i>
+                  <input
+                    type="text"
+                    id="firstName"
+                    class="form-input"
+                    placeholder="Jean"
+                    autocomplete="given-name"
+                    oninput="updatePreview()"
+                  />
+                </div>
+                <span class="form-error" id="firstNameError"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Nom</label>
+                <div class="input-wrapper">
+                  <i class="ti ti-user input-icon"></i>
+                  <input
+                    type="text"
+                    id="lastName"
+                    class="form-input"
+                    placeholder="Dupont"
+                    autocomplete="family-name"
+                    oninput="updatePreview()"
+                  />
+                </div>
+                <span class="form-error" id="lastNameError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signupEmail">Adresse email</label>
+              <div class="input-wrapper">
+                <i class="ti ti-mail input-icon"></i>
+                <input
+                  type="email"
+                  id="signupEmail"
+                  class="form-input"
+                  placeholder="vous@exemple.com"
+                  autocomplete="email"
+                />
+              </div>
+              <span class="form-error" id="signupEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signupPassword">Mot de passe</label>
+              <div class="input-wrapper">
+                <i class="ti ti-lock input-icon"></i>
+                <input
+                  type="password"
+                  id="signupPassword"
+                  class="form-input"
+                  placeholder="8 caractères minimum"
+                  autocomplete="new-password"
+                  oninput="checkPasswordStrength(this.value)"
+                />
+                <button type="button" class="input-toggle" onclick="togglePassword('signupPassword', this)">
+                  <i class="ti ti-eye"></i>
+                </button>
+              </div>
+              <div class="password-strength" id="strengthBar">
+                <div class="strength-track">
+                  <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel"></span>
+              </div>
+              <span class="form-error" id="signupPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword">Confirmer le mot de passe</label>
+              <div class="input-wrapper">
+                <i class="ti ti-lock-check input-icon"></i>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  class="form-input"
+                  placeholder="••••••••"
+                  autocomplete="new-password"
+                />
+              </div>
+              <span class="form-error" id="confirmPasswordError"></span>
+            </div>
+
+            <div class="form-group" style="flex-direction:row;align-items:flex-start;gap:10px;">
+              <input type="checkbox" id="acceptTerms" class="form-checkbox" style="margin-top:3px;" />
+              <label for="acceptTerms" class="form-label" style="margin:0;cursor:pointer;font-size:0.875rem;font-weight:400;color:var(--text-secondary);">
+                J'accepte les <a href="#" class="form-link">conditions d'utilisation</a> et la <a href="#" class="form-link">politique de confidentialité</a>
+              </label>
+            </div>
+            <span class="form-error" id="termsError"></span>
+
+            <button type="submit" class="btn-submit" id="signupBtn">
+              <span class="btn-submit-text">
+                <i class="ti ti-bolt"></i>
+                Créer mon compte
+              </span>
+              <span class="btn-submit-loader" style="display:none;">
+                <i class="ti ti-loader-2 spin"></i>
+              </span>
+            </button>
+
+          </form>
+        </div>
+
+        <!-- Success state -->
+        <div class="auth-success hidden" id="successState">
+          <div class="success-icon">
+            <i class="ti ti-circle-check"></i>
+          </div>
+          <h2 class="success-title">Compte créé !</h2>
+          <p class="success-desc">Bienvenue sur Mpay. Vous allez être redirigé vers votre tableau de bord.</p>
+          <div class="success-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

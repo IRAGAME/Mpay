@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mpay — Recharger</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/recharge.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="dashboard-body">
+
+  <header class="main-header" id="mainHeader">
+    <div class="header-container">
+      
+      <a href="index.html" class="logo header-logo">
+        <div class="logo-mark">M</div>
+        <span class="sidebar-logo-text">Mpay</span>
+      </a>
+
+      <nav class="header-nav">
+        <a href="dashboard.html" class="nav-item">
+          <i class="ti ti-layout-dashboard"></i>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="virtual-card.html" class="nav-item">
+          <i class="ti ti-credit-card"></i>
+          <span>Ma carte</span>
+        </a>
+        <a href="recharge.html" class="nav-item active">
+          <i class="ti ti-bolt"></i>
+          <span>Recharger</span>
+        </a>
+        <a href="history.html" class="nav-item">
+          <i class="ti ti-history"></i>
+          <span>Historique</span>
+        </a>
+        <a href="admin.html" class="nav-item">
+          <i class="ti ti-shield-lock"></i>
+          <span>Admin</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <i class="ti ti-settings"></i>
+          <span>Paramètres</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ti ti-help-circle"></i>
+          <span>Support</span>
+        </a>
+      </nav>
+
+      <div class="header-user-block">
+          <div class="header-user" onclick="window.location.href='settings.html'" style="cursor:pointer;">
+            <div class="user-avatar">AN</div>
+            <div class="user-info">
+              <div class="user-name">Aimé N.</div>
+              <div class="user-email">aime@mpay.bi</div>
+            </div>
+          </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    
+    <div class="dash-header">
+      <div class="dash-header-left">
+        <h1 class="dash-title">Recharger le compte</h1>
+        <p class="dash-subtitle">Rechargez votre carte en satoshis via Lightning Network</p>
+      </div>
+      <div class="dash-header-right">
+        <div class="header-badge">
+          <i class="ti ti-clock"></i> <span id="currentTime">--:--</span>
+        </div>
+        <div class="header-badge">
+          <i class="ti ti-bolt"></i> Lightning
+        </div>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Changer le thème" style="width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.2s">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <button class="header-logout-btn" onclick="logout()" title="Déconnexion">
+          <i class="ti ti-logout"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="dash-content">
+      <div class="recharge-layout">
+        
+        <div class="recharge-main-panel">
+          
+          <div class="r-panel" id="stepAmount">
+            <div class="r-step-badge">
+              <span class="r-step-num">1</span> Configuration de la recharge
+            </div>
+            <h2 class="r-title">Entrez le montant en satoshis</h2>
+            <p class="r-desc">Saisissez le nombre de satoshis à ajouter à votre carte.</p>
+
+            <div class="recharge-card-selector" id="rechargeCardSelector">
+              <label class="recharge-card-label">Carte à créditer</label>
+              <div class="recharge-card-options">
+                <button class="recharge-card-option active" data-type="visa" onclick="selectRechargeCard('visa')">
+                  <i class="ti ti-brand-visa"></i> Visa
+                </button>
+                <button class="recharge-card-option" data-type="mastercard" onclick="selectRechargeCard('mastercard')">
+                  <i class="ti ti-brand-mastercard"></i> Mastercard
+                </button>
+              </div>
+            </div>
+
+            <div class="amount-presets">
+              <button class="preset-btn" onclick="setAmount(1000)">1 000</button>
+              <button class="preset-btn active" onclick="setAmount(10000)">10 000</button>
+              <button class="preset-btn" onclick="setAmount(100000)">100 000</button>
+              <button class="preset-btn" onclick="setAmount(1000000)">1 000 000</button>
+            </div>
+
+            <div class="input-wrapper">
+              <span class="input-currency">sats</span>
+              <input type="number" id="customAmount" class="amount-input" value="10000" step="any" oninput="onAmountInput(this.value)" />
+            </div>
+
+            <button class="btn btn-primary btn-generate" onclick="generateInvoice()">
+              Créer la facture Lightning <i class="ti ti-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="r-panel hidden" id="stepQR">
+            <div class="r-step-badge">
+              <span class="r-step-num">2</span> Paiement de la facture
+            </div>
+            
+            <div class="qr-container-layout">
+              <div class="qr-box-wrapper">
+                <div class="qr-box" id="qrBox">
+                  <canvas id="qrCanvas"></canvas>
+                  <div class="qr-loading">
+                    <div class="spinner"></div>
+                  </div>
+                </div>
+                <div class="countdown-bar"><div class="countdown-fill" id="countdownBar"></div></div>
+                <div class="countdown-text" id="countdownText">Expire dans 15:00</div>
+              </div>
+
+              <div class="qr-details">
+                <h3 class="invoice-title">Scannez pour payer</h3>
+                <p class="invoice-subtitle">Utilisez n'importe quel portefeuille compatible Bitcoin Lightning (Blink, Phoenix, Muun...)</p>
+                
+                <div class="invoice-summary">
+                  <div class="summary-row">
+                    <span>Montant demandé :</span>
+                    <strong id="invoiceAmountSats" class="text-accent">0 sats</strong>
+                  </div>
+                </div>
+
+                <div class="copy-box">
+                  <input type="text" id="invoiceInput" class="copy-input" readonly value="" />
+                  <button class="btn-copy" onclick="copyInvoice()"><i class="ti ti-copy"></i> Copier</button>
+                </div>
+
+                <div class="qr-actions">
+                  <button class="btn btn-secondary btn-check" onclick="checkPayment()"><i class="ti ti-refresh"></i> Vérifier le paiement</button>
+                  <button class="btn-cancel" onclick="resetRecharge()">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="r-panel hidden" id="stepActivate">
+            <div class="r-step-badge">
+              <span class="r-step-num">2</span> Activation de la carte
+            </div>
+            <div class="activate-layout">
+              <div class="activate-card-preview">
+                <div class="activate-card-visual" id="activateCardVisual">
+                  <div class="activate-card-header">
+                    <span class="activate-brand">Mpay</span>
+                    <span class="activate-network" id="activateNetwork">VISA</span>
+                  </div>
+                  <div class="activate-card-number" id="activateCardNumber">•••• •••• •••• ••••</div>
+                  <div class="activate-card-footer">
+                    <div>
+                      <span class="activate-label">Titulaire</span>
+                      <span class="activate-value" id="activateHolder">—</span>
+                    </div>
+                    <div>
+                      <span class="activate-label">Expire</span>
+                      <span class="activate-value" id="activateExpiry">••/••</span>
+                    </div>
+                    <div>
+                      <span class="activate-label">CVV</span>
+                      <span class="activate-value" id="activateCvv">•••</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="activate-details">
+                <h3>Choisissez le type de carte</h3>
+                <div class="activate-type-selector">
+                  <button class="activate-type-btn active" data-type="visa" onclick="selectCardType('visa')">
+                    <i class="ti ti-brand-visa"></i> Visa
+                  </button>
+                  <button class="activate-type-btn" data-type="mastercard" onclick="selectCardType('mastercard')">
+                    <i class="ti ti-brand-mastercard"></i> Mastercard
+                  </button>
+                </div>
+
+                <div class="activate-summary">
+                  <div class="activate-summary-row">
+                    <span>Dépôt</span>
+                    <strong id="activateDepositAmount">0 sats</strong>
+                  </div>
+                  <div class="activate-summary-row" style="color:var(--text-muted)">
+                    <span>Commission 1%</span>
+                    <strong id="activateCommission">-0 sats</strong>
+                  </div>
+                  <div class="activate-summary-row">
+                    <span>Montant crédité</span>
+                    <strong class="text-accent" id="activateAmount">0 sats</strong>
+                  </div>
+                </div>
+
+                <p class="activate-notice">
+                  <i class="ti ti-info-circle"></i>
+                  Une commission de 1% est prélevée sur le premier dépôt pour l'activation de la carte. Validez pour créer votre carte virtuelle et créditer le solde.
+                </p>
+
+                <div class="activate-actions">
+                  <button class="btn btn-primary" onclick="confirmActivate()">
+                    <i class="ti ti-shield-check"></i> Confirmer & Activer
+                  </button>
+                  <button class="btn-cancel" onclick="resetRecharge()">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="r-panel success-panel hidden" id="stepSuccess">
+            <div class="success-icon-wrapper">
+              <i class="ti ti-circle-check"></i>
+            </div>
+            <h2 class="success-title">Recharge effectuée !</h2>
+            <p class="success-desc">Votre paiement Lightning a été validé. Les fonds ont été crédités instantanément sur votre carte virtuelle Mpay.</p>
+
+            <div class="success-receipt">
+              <div class="receipt-row">
+                <span>Dépôt</span>
+                <span class="receipt-val" id="successDepositAmount">0 sats</span>
+              </div>
+              <div class="receipt-row" style="color:var(--text-muted)">
+                <span>Commission 1%</span>
+                <span class="receipt-val" id="successCommission">-0 sats</span>
+              </div>
+              <div class="receipt-row">
+                <span>Montant crédité</span>
+                <span class="receipt-val text-accent" id="successAmount">+0 sats</span>
+              </div>
+              <div class="receipt-row border-top">
+                <span>Nouveau solde disponible</span>
+                <span class="receipt-val highlight" id="successBalance">0 sats</span>
+              </div>
+            </div>
+
+            <div class="success-actions">
+              <button class="btn btn-primary" onclick="window.location.href='virtual-card.html'"><i class="ti ti-credit-card"></i> Voir ma carte</button>
+              <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'"><i class="ti ti-layout-dashboard"></i> Tableau de bord</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="recharge-side-panels">
+          
+          <div class="r-panel history-panel">
+            <h3 class="side-panel-title">Recharges récentes</h3>
+            <div class="mini-txn-list">
+              <div class="mini-txn-item">
+                <div class="mini-txn-icon"><i class="ti ti-arrow-down-left"></i></div>
+                <div class="mini-txn-info">
+                  <div class="mini-txn-name">Recharge Lightning</div>
+                  <div class="mini-txn-date">Aujourd'hui, 10:24</div>
+                </div>
+                <span class="mini-txn-badge">Confirmé</span>
+              </div>
+              <div class="mini-txn-item">
+                <div class="mini-txn-icon"><i class="ti ti-arrow-down-left"></i></div>
+                <div class="mini-txn-info">
+                  <div class="mini-txn-name">Recharge Lightning</div>
+                  <div class="mini-txn-date">28 Mai, 09:15</div>
+                </div>
+                <span class="mini-txn-badge">Confirmé</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="r-panel security-panel">
+            <div class="security-item">
+              <div class="security-icon"><i class="ti ti-shield-lock"></i></div>
+              <div>
+                <div class="security-label">Paiement sécurisé</div>
+                <div class="security-desc">Chiffrement end-to-end</div>
+              </div>
+            </div>
+            <div class="security-item">
+              <div class="security-icon"><i class="ti ti-bolt"></i></div>
+              <div>
+                <div class="security-label">Confirmation ~2s</div>
+                <div class="security-desc">Via Lightning Network</div>
+              </div>
+            </div>
+            <div class="security-item">
+              <div class="security-icon"><i class="ti ti-eye-off"></i></div>
+              <div>
+                <div class="security-label">Sans KYC</div>
+                <div class="security-desc">Votre vie privée protégée</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/recharge.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>
