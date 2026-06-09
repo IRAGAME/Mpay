@@ -1,6 +1,8 @@
 # Mpay
 
-Mpay is a full-stack web application that allows users to create virtual Visa and Mastercard payment cards funded via the Bitcoin Lightning Network. Users deposit satoshis through a Lightning invoice, receive a virtual card with PAN, CVV, and expiry date, and can use that card for online purchases anywhere that accepts Visa or Mastercard. The platform is designed for users without access to traditional banking, particularly in Francophone Africa.
+Mpay est une application web full-stack qui permet aux utilisateurs de créer des cartes de paiement virtuelles Visa et Mastercard alimentées via le réseau Bitcoin Lightning. Les utilisateurs déposent des satoshis via une facture Lightning, reçoivent une carte virtuelle avec un PAN, un CVV et une date d'expiration, et peuvent utiliser cette carte pour des achats en ligne partout où Visa et Mastercard sont acceptés. La plateforme est conçue pour les personnes sans accès aux services bancaires traditionnels, en particulier en Afrique francophone.
+
+> **Version actuelle : MVP (Minimum Viable Product).** Les fonctionnalités liées à LNbits (portefeuille Lightning dédié par utilisateur) seront implémentées dans la version suivante.
 
 ---
 
@@ -8,214 +10,225 @@ Mpay is a full-stack web application that allows users to create virtual Visa an
 
 ```
 mpay/
-├── backend/              # Node.js + Express API server
-│   ├── config/           # Environment and database configuration
-│   ├── controllers/      # Route handlers (auth, wallet, cards, admin, webhooks)
-│   ├── middleware/        # JWT authentication and admin role guards
-│   ├── models/           # Sequelize models (User, Card, Transaction)
-│   ├── routes/           # Express route definitions
-│   ├── services/         # Blink.sv GraphQL client and LNbits admin API client
-│   ├── utils/            # Custom error classes and logger
-│   ├── server.js         # Application entry point
-│   ├── docker-compose.yml  # PostgreSQL 16 + LNbits containers
+├── backend/              # Serveur API Node.js + Express
+│   ├── config/           # Configuration de l'environnement et de la base de données
+│   ├── controllers/      # Gestionnaires de routes (auth, wallet, cards, admin, webhooks)
+│   ├── middleware/        # Authentification JWT et vérification du rôle admin
+│   ├── models/           # Modèles Sequelize (User, Card, Transaction)
+│   ├── routes/           # Définitions des routes Express
+│   ├── services/         # Client GraphQL Blink.sv et client API LNbits
+│   ├── utils/            # Classes d'erreurs personnalisées et logger
+│   ├── server.js         # Point d'entrée de l'application
+│   ├── docker-compose.yml  # Conteneurs PostgreSQL 16 + LNbits
 │   └── package.json
-└── frontend/             # Static HTML, CSS, and JavaScript
-    ├── css/              # 9 stylesheets (one per page + theme)
-    ├── js/               # 10 JavaScript modules (one per page + API client)
-    ├── img/              # Visa and Mastercard brand logos
-    └── *.html            # 8 pages (landing, auth, dashboard, card, recharge, history, settings, admin)
+└── frontend/             # HTML, CSS et JavaScript statiques
+    ├── css/              # 9 feuilles de styles (une par page + thème)
+    ├── js/               # 10 modules JavaScript (un par page + client API)
+    ├── img/              # Logos Visa et Mastercard
+    └── *.html            # 8 pages (accueil, auth, tableau de bord, carte, recharge, historique, paramètres, admin)
 ```
 
 ---
 
-## Tech Stack
+## Stack Technique
 
-| Layer         | Technology                                                   |
-|---------------|--------------------------------------------------------------|
-| Backend       | Node.js, Express 4, Sequelize 6 ORM                          |
-| Database      | PostgreSQL 16                                                |
-| Lightning     | Blink.sv GraphQL API (invoices), LNbits API (wallet management) |
-| Frontend      | Vanilla HTML5, CSS3, JavaScript (no framework)               |
-| Auth          | bcryptjs, JSON Web Tokens                                    |
-| Icons         | Tabler Icons                                                 |
-| Charts        | Chart.js 4                                                   |
-| QR            | qrcode.js                                                    |
-| Infrastructure| Docker Compose (PostgreSQL + LNbits)                         |
-
----
-
-## Features
-
-### For Users
-
-- **Lightning Deposits** -- Deposit satoshis via any Lightning wallet (Blink, Phoenix, Muun, Zeus, etc.) using a standard Lightning invoice with QR code.
-- **Virtual Cards** -- Generate Visa or Mastercard virtual cards with valid PAN (Luhn-compliant), CVV, and expiry date.
-- **Card Management** -- View, freeze/unfreeze, copy card number, and reveal/hide CVV.
-- **Transaction History** -- Browse, search, filter, and export transaction history to CSV.
-- **Dashboard** -- View balance, recent transactions, card preview, and monthly activity chart.
-- **Dark/Light Theme** -- Toggle between dark and light themes, persisted to localStorage.
-
-### For Administrators
-
-- **Admin Dashboard** -- Aggregate statistics on users, cards, deposits, volume, and commission revenue.
-- **User Management** -- View user details, manage roles (promote/demote), freeze/unfreeze cards.
-- **Commission Tracking** -- 1% commission on each deposit, recorded as separate transactions.
-
-### Automated
-
-- **Auto-expiry** -- Pending invoices expire after 15 minutes and are automatically marked as failed.
-- **Webhook Support** -- Blink.sv can push payment status updates for instant confirmation.
-- **LNbits Wallet Creation** -- Each user gets an LNbits sub-wallet on registration.
+| Couche         | Technologie                                                |
+|----------------|------------------------------------------------------------|
+| Backend        | Node.js, Express 4, Sequelize 6 ORM                        |
+| Base de données| PostgreSQL 16                                              |
+| Lightning      | API GraphQL Blink.sv (factures)                            |
+| Frontend       | HTML5, CSS3, JavaScript natifs (aucun framework)           |
+| Authentification| bcryptjs, JSON Web Tokens                                  |
+| Icônes         | Tabler Icons                                               |
+| Graphiques     | Chart.js 4                                                 |
+| QR             | qrcode.js                                                  |
+| Infrastructure | Docker Compose (PostgreSQL + LNbits)                       |
 
 ---
 
-## Database Schema
+## Fonctionnalités
+
+### Pour les Utilisateurs
+
+- **Dépôts Lightning** -- Déposez des satoshis via n'importe quel portefeuille Lightning (Blink, Phoenix, Muun, Zeus, etc.) en utilisant une facture Lightning standard avec QR code.
+- **Cartes Virtuelles** -- Générez des cartes virtuelles Visa ou Mastercard avec un PAN valide (conforme à l'algorithme de Luhn), un CVV et une date d'expiration.
+- **Gestion de Carte** -- Visualisez, bloquez/débloquez, copiez le numéro de carte, et affichez/masquez le CVV.
+- **Historique des Transactions** -- Parcourez, recherchez, filtrez et exportez l'historique des transactions au format CSV.
+- **Tableau de Bord** -- Consultez le solde, les transactions récentes, l'aperçu de la carte et le graphique d'activité mensuel.
+- **Thème Clair/Sombre** -- Basculez entre les thèmes sombre et clair, persisté dans localStorage.
+
+### Pour les Administrateurs
+
+- **Tableau de Bord Admin** -- Statistiques agrégées sur les utilisateurs, cartes, dépôts, volume et revenus de commission.
+- **Gestion des Utilisateurs** -- Consultez les détails des utilisateurs, gérez les rôles (promouvoir/rétrograder), bloquez/débloquez les cartes.
+- **Suivi des Commissions** -- Commission de 1 % sur chaque dépôt, enregistrée comme transaction séparée.
+
+### Automatisé
+
+- **Expiration Automatique** -- Les factures en attente expirent après 15 minutes et sont automatiquement marquées comme échouées.
+- **Webhook** -- Blink.sv peut envoyer des notifications de statut de paiement pour une confirmation instantanée.
+- **Création de Portefeuille LNbits** -- Chaque utilisateur reçoit un sous-portefeuille LNbits lors de l'inscription (à venir dans la prochaine version).
+
+---
+
+## Schéma de la Base de Données
 
 ### User
-| Column            | Type    | Notes                                    |
-|-------------------|---------|------------------------------------------|
-| id                | INTEGER | Primary key                              |
-| email             | STRING  | Unique, case-insensitive                 |
-| password          | STRING  | bcrypt-hashed (12 rounds)                |
-| name              | STRING  | Full name                                |
-| role              | STRING  | `user` or `admin`                        |
-| lnbitsWalletId    | STRING  | LNbits sub-wallet ID                     |
-| lnbitsAdminKey    | STRING  | LNbits admin key (excluded from JSON)    |
-| lnbitsInvoiceKey  | STRING  | LNbits invoice key (excluded from JSON)  |
+| Colonne          | Type    | Notes                                   |
+|------------------|---------|-----------------------------------------|
+| id               | INTEGER | Clé primaire                            |
+| email            | STRING  | Unique, insensible à la casse           |
+| password         | STRING  | Haché avec bcrypt (12 rounds)           |
+| name             | STRING  | Nom complet                             |
+| role             | STRING  | `user` ou `admin`                       |
+| lnbitsWalletId   | STRING  | ID du sous-portefeuille LNbits          |
+| lnbitsAdminKey   | STRING  | Clé admin LNbits (exclue du JSON)       |
+| lnbitsInvoiceKey | STRING  | Clé facture LNbits (exclue du JSON)     |
 
 ### Card
-| Column      | Type    | Notes                                     |
+| Colonne     | Type    | Notes                                     |
 |-------------|---------|-------------------------------------------|
-| id          | INTEGER | Primary key                               |
-| userId      | INTEGER | FK to User                                |
-| type        | STRING  | `visa` or `mastercard`                    |
-| status      | STRING  | `active`, `frozen`, or `closed`           |
-| balance     | FLOAT   | In satoshis                               |
-| cardNumber  | STRING  | 16-digit PAN with Luhn check digit        |
-| cvv         | STRING  | 3-digit CVV                               |
-| expiryDate  | STRING  | MM/YY format, 3 years from creation       |
+| id          | INTEGER | Clé primaire                              |
+| userId      | INTEGER | Clé étrangère vers User                   |
+| type        | STRING  | `visa` ou `mastercard`                    |
+| status      | STRING  | `active`, `frozen`, ou `closed`           |
+| balance     | FLOAT   | En satoshis                               |
+| cardNumber  | STRING  | PAN de 16 chiffres avec chiffre de Luhn   |
+| cvv         | STRING  | CVV à 3 chiffres                          |
+| expiryDate  | STRING  | Format MM/AA, 3 ans après la création     |
 
 ### Transaction
-| Column           | Type    | Notes                                  |
+| Colonne          | Type    | Notes                                  |
 |------------------|---------|----------------------------------------|
-| id               | INTEGER | Primary key                            |
-| userId           | INTEGER | FK to User                             |
-| cardId           | INTEGER | FK to Card (nullable)                  |
-| type             | STRING  | `deposit` or `commission`              |
-| amount           | FLOAT   | In satoshis                            |
-| status           | STRING  | `pending`, `completed`, or `failed`    |
-| reference        | TEXT    | Bolt11 invoice                         |
-| blinkPaymentHash | STRING  | Blink payment hash                     |
-| metadata         | JSONB   | Additional data                        |
-| commissionAmount | FLOAT   | 1% commission on deposit               |
-| expiresAt        | DATE    | Invoice expiry (15 minutes)            |
+| id               | INTEGER | Clé primaire                           |
+| userId           | INTEGER | Clé étrangère vers User                |
+| cardId           | INTEGER | Clé étrangère vers Card (nullable)     |
+| type             | STRING  | `deposit` ou `commission`              |
+| amount           | FLOAT   | En satoshis                            |
+| status           | STRING  | `pending`, `completed`, ou `failed`    |
+| reference        | TEXT    | Facture Bolt11                         |
+| blinkPaymentHash | STRING  | Hash de paiement Blink                 |
+| metadata         | JSONB   | Données supplémentaires                |
+| commissionAmount | FLOAT   | Commission de 1 % sur le dépôt         |
+| expiresAt        | DATE    | Expiration de la facture (15 minutes)  |
 
 ---
 
-## API Endpoints
+## Endpoints API
 
-### Authentication (`/api/auth`)
-| Method | Path        | Auth  | Description                    |
-|--------|-------------|-------|--------------------------------|
-| POST   | `/register` | No    | Register user, return JWT      |
-| POST   | `/login`    | No    | Login, return JWT              |
-| GET    | `/me`       | Bearer| Get current user profile       |
-| PUT    | `/profile`  | Bearer| Update name, email, or password|
+### Authentification (`/api/auth`)
+| Méthode | Chemin     | Auth  | Description                        |
+|---------|------------|-------|------------------------------------|
+| POST    | `/register`| Non   | Inscrire un utilisateur, retourne JWT |
+| POST    | `/login`   | Non   | Connecter un utilisateur, retourne JWT |
+| GET     | `/me`      | Bearer| Obtenir le profil de l'utilisateur |
+| PUT     | `/profile` | Bearer| Mettre à jour le nom, email ou mot de passe |
 
-### Wallet (`/api/wallet`)
-| Method | Path               | Auth  | Description                              |
-|--------|--------------------|-------|------------------------------------------|
-| POST   | `/deposit/invoice` | Bearer| Create Lightning invoice, return QR      |
-| POST   | `/deposit/confirm` | Bearer| Verify payment, credit card balance      |
-| POST   | `/deposit/activate`| Bearer| Activate card after first deposit        |
-| GET    | `/balance`         | Bearer| Get card balance                         |
-| GET    | `/transactions`    | Bearer| List transactions (paginated, filterable)|
+### Portefeuille (`/api/wallet`)
+| Méthode | Chemin              | Auth  | Description                                |
+|---------|---------------------|-------|--------------------------------------------|
+| POST    | `/deposit/invoice`  | Bearer| Créer une facture Lightning, retourne le QR code |
+| POST    | `/deposit/confirm`  | Bearer| Vérifier le paiement, créditer le solde    |
+| POST    | `/deposit/activate` | Bearer| Activer la carte après le premier dépôt    |
+| GET     | `/balance`          | Bearer| Obtenir le solde de la carte               |
+| GET     | `/transactions`     | Bearer| Lister les transactions (paginer, filtrer) |
 
-### Cards (`/api/cards`)
-| Method | Path        | Auth  | Description                |
-|--------|-------------|-------|----------------------------|
-| GET    | `/mine`     | Bearer| List user's active cards   |
-| PATCH  | `/freeze`   | Bearer| Freeze a card              |
-| PATCH  | `/unfreeze` | Bearer| Unfreeze a card            |
+### Cartes (`/api/cards`)
+| Méthode | Chemin     | Auth  | Description                 |
+|---------|------------|-------|-----------------------------|
+| GET     | `/mine`    | Bearer| Lister les cartes actives   |
+| PATCH   | `/freeze`  | Bearer| Bloquer une carte           |
+| PATCH   | `/unfreeze`| Bearer| Débloquer une carte         |
 
-### Admin (`/api/admin`) -- requires `admin` role
-| Method | Path                       | Auth  | Description                   |
-|--------|----------------------------|-------|-------------------------------|
-| GET    | `/dashboard`               | Admin | Aggregate statistics          |
-| GET    | `/users`                   | Admin | List all users                |
-| GET    | `/users/:id`               | Admin | User detail with cards, txs   |
-| PATCH  | `/users/:id/role`          | Admin | Change user role              |
-| PATCH  | `/cards/:userId/freeze`    | Admin | Freeze user's cards           |
-| PATCH  | `/cards/:userId/unfreeze`  | Admin | Unfreeze user's cards         |
+### Administration (`/api/admin`) -- nécessite le rôle `admin`
+| Méthode | Chemin                      | Auth  | Description                      |
+|---------|-----------------------------|-------|----------------------------------|
+| GET     | `/dashboard`                | Admin | Statistiques agrégées            |
+| GET     | `/users`                    | Admin | Lister tous les utilisateurs     |
+| GET     | `/users/:id`                | Admin | Détail d'un utilisateur          |
+| PATCH   | `/users/:id/role`           | Admin | Modifier le rôle d'un utilisateur|
+| PATCH   | `/cards/:userId/freeze`     | Admin | Bloquer les cartes d'un utilisateur |
+| PATCH   | `/cards/:userId/unfreeze`   | Admin | Débloquer les cartes d'un utilisateur |
 
 ### Webhooks (`/api/webhooks`)
-| Method | Path    | Auth | Description                     |
-|--------|---------|------|---------------------------------|
-| POST   | `/blink`| No   | Receive Blink payment callback  |
+| Méthode | Chemin   | Auth | Description                          |
+|---------|----------|------|--------------------------------------|
+| POST    | `/blink` | Non  | Recevoir le callback de paiement Blink|
 
 ---
 
-## Setup
+## Installation
 
-### Prerequisites
+### Prérequis
 
 - Node.js 16+
-- Docker and Docker Compose
-- A Blink.sv account (for Lightning API keys)
-- An internet connection (for CDN resources)
+- Docker et Docker Compose
+- Un compte Blink.sv (pour les clés API Lightning)
+- Une connexion internet (pour les ressources CDN)
 
 ### Installation
 
 ```bash
-# Clone the repository
-git clone <repository-url>
+# Cloner le dépôt
+git clone <url-du-depot>
 cd mpay
 
-# Configure environment variables
+# Configurer les variables d'environnement
 cp backend/.env.example backend/.env
-# Edit backend/.env with your Blink API key, wallet ID, and admin credentials
+# Modifier backend/.env avec votre clé API Blink, ID de portefeuille et identifiants admin
 
-# Start PostgreSQL and LNbits
+# Démarrer PostgreSQL et LNbits
 cd backend
 docker compose up -d
 
-# Install backend dependencies
+# Installer les dépendances backend
 npm install
 
-# Start the server
+# Démarrer le serveur
 npm run dev
 ```
 
-The application is now available at `http://localhost:3000`.
+L'application est maintenant accessible à l'adresse `http://localhost:3000`.
 
-### Environment Variables
+### Variables d'Environnement
 
-| Variable            | Description                           |
-|---------------------|---------------------------------------|
-| `PORT`              | Server port (default: 3000)           |
-| `NODE_ENV`          | `development` or `production`         |
-| `DATABASE_URL`      | PostgreSQL connection string          |
-| `JWT_SECRET`        | Secret key for JWT signing            |
-| `JWT_EXPIRES_IN`    | Token expiry (default: 7d)            |
-| `BLINK_API_KEY`     | Blink.sv API key                      |
-| `BLINK_WALLET_ID`   | Blink.sv wallet ID                    |
-| `LNBITS_API_URL`    | LNbits server URL                     |
-| `LNBITS_API_KEY`    | LNbits admin API key                  |
-| `COMMISSION_RATE`   | Commission percentage (default: 0.01) |
-| `ADMIN_EMAIL`       | Default admin email                   |
-| `ADMIN_PASSWORD`    | Default admin password                |
-
----
-
-## Workflow
-
-1. **Registration** -- A user creates an account. The backend provisions an LNbits sub-wallet for them.
-2. **Deposit** -- The user selects an amount (preset or custom) and chooses a card type (Visa or Mastercard). A Lightning invoice is generated via Blink.sv and displayed as a QR code. The user pays with any Lightning wallet.
-3. **Confirmation** -- The backend polls Blink.sv every 5 seconds (or receives a webhook). On payment confirmation, a 1% commission is deducted, and the card balance is credited.
-4. **Card Usage** -- The virtual card number, CVV, and expiry date are displayed. The user can copy the card number and make online purchases anywhere Visa/Mastercard is accepted.
+| Variable            | Description                          |
+|---------------------|--------------------------------------|
+| `PORT`              | Port du serveur (défaut : 3000)      |
+| `NODE_ENV`          | `development` ou `production`        |
+| `DATABASE_URL`      | Chaîne de connexion PostgreSQL       |
+| `JWT_SECRET`        | Clé secrète pour la signature JWT    |
+| `JWT_EXPIRES_IN`    | Expiration du jeton (défaut : 7d)    |
+| `BLINK_API_KEY`     | Clé API Blink.sv                     |
+| `BLINK_WALLET_ID`   | ID du portefeuille Blink.sv          |
+| `LNBITS_API_URL`    | URL du serveur LNbits                |
+| `LNBITS_API_KEY`    | Clé API admin LNbits                 |
+| `COMMISSION_RATE`   | Pourcentage de commission (défaut : 0.01) |
+| `ADMIN_EMAIL`       | Email admin par défaut               |
+| `ADMIN_PASSWORD`    | Mot de passe admin par défaut        |
 
 ---
 
-## License
+## Fonctionnement
 
-Proprietary. All rights reserved.
+1. **Inscription** -- Un utilisateur crée un compte.
+2. **Dépôt** -- L'utilisateur sélectionne un montant (prédéfini ou personnalisé) et choisit un type de carte (Visa ou Mastercard). Une facture Lightning est générée via Blink.sv et affichée sous forme de QR code. L'utilisateur paye avec n'importe quel portefeuille Lightning.
+3. **Confirmation** -- Le backend interroge Blink.sv toutes les 5 secondes (ou reçoit un webhook). Lors de la confirmation du paiement, une commission de 1 % est déduite et le solde de la carte est crédité.
+4. **Utilisation de la Carte** -- Le numéro de carte virtuelle, le CVV et la date d'expiration sont affichés. L'utilisateur peut copier le numéro de carte et effectuer des achats en ligne partout où Visa et Mastercard sont acceptés.
+
+---
+
+## Feuille de Route
+
+Fonctionnalités prévues pour les prochaines versions :
+
+- Intégration complète de LNbits avec création de portefeuille Lightning dédié par utilisateur
+- Paiement direct depuis l'interface (envoi de Lightning)
+- API de virement entre utilisateurs
+- Application mobile
+
+---
+
+## Licence
+
+Propriétaire. Tous droits réservés.
