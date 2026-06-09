@@ -53,7 +53,7 @@ if (env.nodeEnv === 'development') {
   app.use(morgan('dev'));
 }
 
-app.use(express.static(path.resolve(__dirname, '..', 'mpay')));
+app.use(express.static(path.resolve(__dirname, '..', 'frontend')));
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

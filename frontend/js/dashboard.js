@@ -56,7 +56,6 @@ async function loadDashboard() {
 
     // Sats received (from completed deposits)
     const deposits = txs.filter(t => t.type === 'deposit' && t.status === 'completed');
-    const totalSats = 0; // We don't have sats info, show deposits count instead
     if (statValues[1]) statValues[1].textContent = deposits.length;
 
     // Transaction count

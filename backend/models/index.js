@@ -76,7 +76,6 @@ const Transaction = sequelize.define('Transaction', {
   expiresAt: { type: DataTypes.DATE, defaultValue: null },
 });
 
-
 User.hasMany(Card, { foreignKey: 'userId' });
 Card.belongsTo(User, { foreignKey: 'userId' });
 

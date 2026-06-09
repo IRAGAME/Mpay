@@ -111,10 +111,24 @@ document.getElementById('btnReveal').addEventListener('click', () => {
   }
 });
 
+function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch {}
+  document.body.removeChild(ta);
+  return Promise.resolve();
+}
+
 document.getElementById('btnCopyCardNumber').addEventListener('click', () => {
   const card = cardsMap[currentType];
   if (!card || !card.cardNumber) return;
-  navigator.clipboard.writeText(card.cardNumber).then(() => {
+  copyToClipboard(card.cardNumber).then(() => {
     const btn = document.getElementById('btnCopyCardNumber');
     const orig = btn.innerHTML;
     btn.innerHTML = '<i class="ti ti-check"></i> Copié !';

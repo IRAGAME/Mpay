@@ -824,10 +824,6 @@
   .activate-type-btn { height: 38px; font-size: 0.75rem; }
   .activate-actions .btn { height: 40px; font-size: 0.78rem; }
 }
-  .dash-content {
-    padding: 16px;
-  }
-}
 
 @media (max-width: 600px) {
   .qr-container-layout {
